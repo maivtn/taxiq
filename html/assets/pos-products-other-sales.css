@@ -755,3 +755,19 @@
 #products-other-sales .sale-stepper button:hover:not(:disabled){border-color:#4648d4;color:#4648d4}
 #products-other-sales .sale-stepper .input{flex:1 1 auto;min-width:56px;text-align:center}
 #products-other-sales .sale-helper-add{margin-top:10px;color:#4648d4;font-weight:650;background:none;border:0;padding:6px 0}
+
+/* Compact item rows: fields flow in one wrapped row, line total moves into the header */
+#products-other-sales .sale-items-card .sale-lines{gap:8px}
+#products-other-sales .sale-items-card .sale-line{padding:10px 12px}
+#products-other-sales .sale-items-card .sale-line-top{min-height:0;margin-bottom:2px}
+#products-other-sales .sale-items-card .sale-line-top>strong{margin-right:auto}
+#products-other-sales .sale-line-sum{color:#64748b;font-size:12px}
+#products-other-sales .sale-line-sum strong{color:#0b1c30;font-size:14px;font-weight:750;font-variant-numeric:tabular-nums;margin-left:4px}
+#products-other-sales .sale-items-card .danger-text{min-height:28px;padding:3px 10px}
+#products-other-sales .sale-items-card .sale-fields{display:flex;flex-wrap:wrap;gap:8px 10px;margin:6px 0}
+#products-other-sales .sale-items-card .sale-fields>label{flex:1 1 150px;gap:4px}
+#products-other-sales .sale-items-card .sale-fields>label:nth-child(2){flex-grow:2;flex-basis:200px}
+#products-other-sales .sale-items-card .sale-provider{margin:6px 0;padding:8px 10px}
+#products-other-sales .sale-items-card .sale-provider>label{display:flex;margin-top:8px}
+#products-other-sales .sale-items-card .sale-helper-add{margin-top:4px;padding:2px 0}
+@media(max-width:520px){#products-other-sales .sale-items-card .sale-fields{display:flex}}
