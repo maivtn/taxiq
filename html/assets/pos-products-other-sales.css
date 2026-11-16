@@ -748,3 +748,10 @@
 @container products-sales (max-width:360px){
   #products-other-sales .sale-customer-card .lookup-row{grid-template-columns:1fr}
 }
+
+/* Products & Other Sales: qty stepper and collapsed assistant field */
+#products-other-sales .sale-stepper{display:flex;align-items:stretch;gap:6px}
+#products-other-sales .sale-stepper button{flex:0 0 44px;min-height:44px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#334155;font-size:20px;font-weight:700;line-height:1}
+#products-other-sales .sale-stepper button:hover:not(:disabled){border-color:#4648d4;color:#4648d4}
+#products-other-sales .sale-stepper .input{flex:1 1 auto;min-width:56px;text-align:center}
+#products-other-sales .sale-helper-add{margin-top:10px;color:#4648d4;font-weight:650;background:none;border:0;padding:6px 0}
