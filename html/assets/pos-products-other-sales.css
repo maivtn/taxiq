@@ -539,9 +539,32 @@
 #products-other-sales .sale-grid .stack{display:grid;gap:16px}
 #products-other-sales .sale-frame .live-payment-sidebar{min-width:0;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;position:static}
 #products-other-sales .live-payment-sidebar .tw-checkout-side .tw-methods{display:flex;flex-wrap:wrap;gap:8px}
-#products-other-sales .live-payment-sidebar .tw-methods .tw-button{min-width:0;min-height:37px;padding:8px 10px;font-size:11px}
-#products-other-sales .live-payment-sidebar .tw-method-option img{width:20px;height:20px;object-fit:contain;flex:none}
-#products-other-sales .live-payment-sidebar .tw-receipt-options .tw-button{min-height:29px;padding:6px 9px;font-size:10px;font-weight:500}
+#products-other-sales .live-payment-sidebar .tw-payment-method-card{padding:13px;border-color:#dce4f1}
+#products-other-sales .live-payment-sidebar .tw-payment-method-card>h3{margin-bottom:11px;color:#55647e;font-size:13px;font-weight:900}
+#products-other-sales .live-payment-sidebar .tw-methods .tw-button{flex:1 1 140px;min-width:0;min-height:48px;padding:0 13px;border-color:#d5ddeb;border-radius:9px;font-size:14px;font-weight:800;gap:7px;white-space:nowrap}
+#products-other-sales .live-payment-sidebar .tw-method-option{justify-content:center;text-align:center}
+#products-other-sales .live-payment-sidebar .tw-method-option img{width:24px;height:24px;object-fit:contain;flex:none}
+#products-other-sales .live-payment-sidebar [data-tw-method=cash]{background:#effdf5;border-color:#abe9c9;color:#13714b}
+#products-other-sales .live-payment-sidebar [data-tw-method=card]{background:#f0f7ff;border-color:#b8d4ff;color:#2b5fa5}
+#products-other-sales .live-payment-sidebar [data-tw-method=gift-card]{background:#fff5e8;border-color:#ffd5a5;color:#ae5c16}
+#products-other-sales .live-payment-sidebar [data-tw-method=crypto]{background:#fff8e9;border-color:#f6dea1;color:#9a681c}
+#products-other-sales .live-payment-sidebar [data-tw-method=split]{background:#eafaff;border-color:#afe7ef;color:#16758f}
+#products-other-sales .live-payment-sidebar .tw-method-option.selected{box-shadow:inset 0 0 0 2px #4648d8;border-color:#4648d8}
+#products-other-sales .live-payment-sidebar [data-tw-method=cash].selected{background:#1ba56a;color:#fff}
+#products-other-sales .live-payment-sidebar [data-tw-method=card].selected{background:#397ee0;color:#fff}
+#products-other-sales .live-payment-sidebar [data-tw-method=gift-card].selected{background:#f88b26;color:#fff;border-color:#cc6b17}
+#products-other-sales .live-payment-sidebar [data-tw-method=crypto].selected{background:#d39835;color:#fff}
+#products-other-sales .live-payment-sidebar [data-tw-method=split].selected{background:#20a1bd;color:#fff}
+#products-other-sales .live-payment-sidebar .tw-cash{display:flex;align-items:center;gap:10px;padding:12px;border-color:#dce4f1;background:#f8faff}
+#products-other-sales .live-payment-sidebar .tw-cash label{color:#52617a;font-size:13px;font-weight:800}
+#products-other-sales .live-payment-sidebar .tw-cash-field{height:44px;border-color:#cfd9eb}
+#products-other-sales .live-payment-sidebar .tw-cash-field input{width:115px;min-height:42px;font-size:16px;font-weight:700}
+#products-other-sales .live-payment-sidebar #live-cash-feedback{margin-left:auto;font-size:13px;font-weight:700}
+#products-other-sales .live-payment-sidebar #live-cash-feedback strong{font-size:16px}
+#products-other-sales .live-payment-sidebar .tw-staging-receipt{margin-top:14px}
+#products-other-sales .live-payment-sidebar .tw-staging-receipt h3{color:#65738d;font-size:12px;font-weight:800}
+#products-other-sales .live-payment-sidebar .tw-receipt-options .tw-button{min-height:34px;padding:0 9px;border-radius:7px;color:#38465d;font-size:12px;font-weight:700}
+#products-other-sales .live-payment-sidebar .tw-receipt-options .tw-button.selected{background:#eeeefe;border-color:#8f91ff;color:#4648d8}
 #products-other-sales .live-payment-sidebar .tw-payment-summary .tw-card-title{flex-wrap:wrap}
 #products-other-sales .live-payment-sidebar .tw-ticket-tools{margin-left:auto}
 #products-other-sales .live-payment-sidebar .tw-ticket-tools svg{width:16px;height:16px;stroke-width:1.8}
@@ -556,7 +579,7 @@
 #products-other-sales #live-cash-feedback .short{color:#be123c}
 #products-other-sales .live-payment-sidebar .tw-paybar .tw-pay{width:100%;min-height:44px;min-width:0;padding:12px;font-size:13px}
 @container products-sales (max-width:900px){#products-other-sales .sale-grid{grid-template-columns:1fr;gap:16px}}
-@container products-sales (max-width:520px){#products-other-sales .sale-grid{gap:12px}#products-other-sales .sale-frame .direct-note{margin-top:8px}#products-other-sales .live-payment-sidebar .tw-methods .tw-button{flex:1 1 auto}}
+@container products-sales (max-width:520px){#products-other-sales .sale-grid{gap:12px}#products-other-sales .sale-frame .direct-note{margin-top:8px}#products-other-sales .live-payment-sidebar .tw-methods .tw-button{flex-basis:44%}}
 
 /* Shared Customer and Items & people form presentation. */
 #products-other-sales .sale-frame .sale-section-card{
