@@ -811,8 +811,8 @@
 #products-other-sales .sale-product-list button:is(:hover,.active),#products-other-sales .sale-product-list button[aria-selected=true]{background:#e9e9ff;color:#4648d4}
 @container sale-item (max-width:820px){#products-other-sales .sale-items-card .sale-product-fields{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
 @container sale-item (max-width:380px){#products-other-sales .sale-items-card .sale-product-fields{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}#products-other-sales .sale-product-fields .sale-stepper .input{min-width:48px}}
-@container sale-item (max-width:285px){#products-other-sales .sale-items-card .sale-product-fields{grid-template-columns:minmax(0,1fr)}}
+@container sale-item (max-width:275px){#products-other-sales .sale-items-card .sale-product-fields{grid-template-columns:minmax(0,1fr)}}
 #products-other-sales .sale-items-card .sale-provider{margin:6px 0;padding:8px 10px}
 #products-other-sales .sale-items-card .sale-provider>label{display:flex;margin-top:8px}
 #products-other-sales .sale-items-card .sale-helper-add{margin-top:4px;padding:2px 0}
-@media(max-width:520px){#products-other-sales .sale-items-card .sale-fields{display:flex}}
+@media(max-width:520px){#products-other-sales .sale-items-card .sale-fields:not(.sale-product-fields){display:flex}}
