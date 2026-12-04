@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PR #1718 · Đăng nhập và tạo tài khoản · so sánh 3 bản</title>
+  <style>
+    :root { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #17213d; background: #f5f3f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { padding: 30px 20px 22px; background: #fff; border-bottom: 1px solid #e9dff1; }
+    .wrap { max-width: 1320px; margin: auto; }
+    h1 { margin: 0 0 9px; font-size: 25px; line-height: 1.2; }
+    h2 { margin: 0 0 8px; font-size: 19px; }
+    h3 { margin: 20px 0 8px; font-size: 16px; }
+    p { margin: 0; line-height: 1.55; }
+    .meta { color: #68708a; font-size: 14px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    nav a { padding: 7px 11px; border: 1px solid #e7d8f3; border-radius: 999px; color: #7432b5; background: #f8f3fc; font-size: 13px; font-weight: 700; text-decoration: none; }
+    nav a:hover { background: #f0e4f8; }
+    .summary { margin: 18px 0 24px; padding: 15px 18px; background: #f8f3fc; border: 1px solid #e7d8f3; border-radius: 13px; }
+    main { padding: 24px 20px 48px; }
+    section { margin-bottom: 24px; padding: 19px; background: #fff; border: 1px solid #e6dfed; border-radius: 17px; }
+    .desc { margin-bottom: 15px; color: #545c73; font-size: 14px; }
+    .compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    figure { min-width: 0; margin: 0; padding: 13px; background: #f8f7fa; border: 1px solid #e7e1ed; border-radius: 12px; }
+    figcaption { margin-bottom: 11px; font-weight: 700; font-size: 14px; }
+    figure img { display: block; width: 100%; max-width: 375px; height: auto; margin: auto; border: 1px solid #e5e5ed; background: #fff; }
+    figure a { display: block; text-align: center; color: #7432b5; text-decoration: none; }
+    figure a:hover { text-decoration: underline; }
+    code { font-size: 12px; overflow-wrap: anywhere; }
+    .note { color: #68708a; font-size: 13px; }
+    @media (max-width: 900px) { .compare { grid-template-columns: 1fr; } h1 { font-size: 21px; } section { padding: 14px; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <h1>PR #1718 · Đăng nhập và tạo tài khoản</h1>
+    <p class="meta">Ảnh chụp ngày 04/12/2026 từ mã chạy local · Customer, Personal, Business · English · phone rộng 375 px · ngày commit theo giờ Việt Nam (GMT+7): trước <code>cd445b3</code> (30/11/2026 08:35) → PR #1718 <code>564014b</code> (30/11/2026 17:08) → master <code>4dc75e6</code> (03/12/2026 17:17)</p>
+    <nav aria-label="Chuyển đến luồng so sánh"><a href="#customer-login">Customer đăng nhập</a><a href="#customer-register">Customer đăng ký</a><a href="#personal">Personal tạo tài khoản</a><a href="#business">Business tạo tài khoản</a></nav>
+  </div></header>
+  <main class="wrap">
+    <div class="summary">
+      <p><strong>Thay đổi trong PR:</strong> thêm thông báo đồng ý nhận mã trên form Customer đăng nhập và đăng ký. Với số Mỹ/SMS, thông báo nêu mã một lần, cước và STOP/HELP; với Email, chỉ nêu Terms of Service và Privacy Policy. Hướng dẫn số Mỹ được chuyển lên trên ô số điện thoại. <strong>Master hiện tại</strong> vẫn hiển thị thông báo này; form Customer đăng nhập còn có thay đổi header và nhóm phương thức đăng nhập từ các PR sau đó. <strong>Personal và Business</strong> có sẵn dòng Terms/Privacy từ trước PR #1718 và không đổi trong phạm vi so sánh.</p>
+    </div>
+    <section id="customer-login">
+      <h2>1. Đăng nhập Customer · số Mỹ / SMS</h2>
+      <p class="desc">Mở <code>/login?mode=customer</code>, chọn SMS. Bản sau thêm đoạn đồng ý trước nút Continue và đưa gợi ý số Mỹ lên trước ô nhập.</p>
+      <div class="compare">
+        <figure><figcaption>Trước PR · 30/11/2026</figcaption><a href="login-phone-before-with-header.png"><img src="login-phone-before-with-header.png" alt="Form đăng nhập Customer bằng SMS trước PR 1718"></a></figure>
+        <figure><figcaption>Sau PR #1718 · 30/11/2026</figcaption><a href="login-phone-after-with-header.png"><img src="login-phone-after-with-header.png" alt="Form đăng nhập Customer bằng SMS sau PR 1718"></a></figure>
+        <figure><figcaption>Master · 03/12/2026</figcaption><a href="login-phone-master-with-header.png"><img src="login-phone-master-with-header.png" alt="Form đăng nhập Customer bằng SMS trên master hiện tại"></a></figure>
+      </div>
+    </section>
+    <section id="customer-login-email">
+      <h2>2. Đăng nhập Customer · Email</h2>
+      <p class="desc">Từ form đăng nhập bấm “Outside the US? Use email.” Bản sau thêm thông báo Terms/Privacy trước Send code.</p>
+      <div class="compare">
+        <figure><figcaption>Trước PR · 30/11/2026</figcaption><a href="login-email-before-with-header.png"><img src="login-email-before-with-header.png" alt="Form đăng nhập Customer bằng email trước PR 1718"></a></figure>
+        <figure><figcaption>Sau PR #1718 · 30/11/2026</figcaption><a href="login-email-after-with-header.png"><img src="login-email-after-with-header.png" alt="Form đăng nhập Customer bằng email sau PR 1718"></a></figure>
+        <figure><figcaption>Master · 03/12/2026</figcaption><a href="login-email-master-with-header.png"><img src="login-email-master-with-header.png" alt="Form đăng nhập Customer bằng email trên master hiện tại"></a></figure>
+      </div>
+    </section>
+    <section id="customer-register">
+      <h2>3. Đăng ký Customer · số Mỹ / SMS</h2>
+      <p class="desc">Mở <code>/customer/register</code>, chọn US Phone. Bản sau thêm đoạn đồng ý trước Send Code và đưa gợi ý số Mỹ lên trước ô nhập.</p>
+      <div class="compare">
+        <figure><figcaption>Trước PR · 30/11/2026</figcaption><a href="register-phone-before.png"><img src="register-phone-before.png" alt="Form đăng ký Customer bằng số Mỹ trước PR 1718"></a></figure>
+        <figure><figcaption>Sau PR #1718 · 30/11/2026</figcaption><a href="register-phone-after.png"><img src="register-phone-after.png" alt="Form đăng ký Customer bằng số Mỹ sau PR 1718"></a></figure>
+        <figure><figcaption>Master · 03/12/2026</figcaption><a href="register-phone-master.png"><img src="register-phone-master.png" alt="Form đăng ký Customer bằng số Mỹ trên master hiện tại"></a></figure>
+      </div>
+    </section>
+    <section id="customer-register-email">
+      <h2>4. Đăng ký Customer · Email</h2>
+      <p class="desc">Mở <code>/customer/register</code>, chọn tab Email. Bản sau thêm thông báo Terms/Privacy trước Send Code.</p>
+      <div class="compare">
+        <figure><figcaption>Trước PR · 30/11/2026</figcaption><a href="register-email-before.png"><img src="register-email-before.png" alt="Form đăng ký Customer bằng email trước PR 1718"></a></figure>
+        <figure><figcaption>Sau PR #1718 · 30/11/2026</figcaption><a href="register-email-after.png"><img src="register-email-after.png" alt="Form đăng ký Customer bằng email sau PR 1718"></a></figure>
+        <figure><figcaption>Master · 03/12/2026</figcaption><a href="register-email-master.png"><img src="register-email-master.png" alt="Form đăng ký Customer bằng email trên master hiện tại"></a></figure>
+      </div>
+    </section>
+    <section id="personal">
+      <h2>5. Tạo tài khoản Personal</h2>
+      <p class="desc">Mở <code>/register</code>, chọn Personal rồi bấm NEXT. Bước chọn vai trò xác nhận đúng luồng; form Create New Account bên dưới có dòng Terms/Privacy trong cả ba bản.</p>
+      <h3>Bước chọn Personal</h3>
+      <div class="compare">
+        <figure><figcaption>Trước PR · 30/11/2026</figcaption><a href="personal-select-before.png"><img src="personal-select-before.png" alt="Chọn Personal trước PR 1718"></a></figure>
+        <figure><figcaption>Sau PR #1718 · 30/11/2026</figcaption><a href="personal-select-after.png"><img src="personal-select-after.png" alt="Chọn Personal sau PR 1718"></a></figure>
+        <figure><figcaption>Master · 03/12/2026</figcaption><a href="personal-select-master.png"><img src="personal-select-master.png" alt="Chọn Personal trên master hiện tại"></a></figure>
+      </div>
+      <h3>Form Create New Account · Personal</h3>
+      <div class="compare">
+        <figure><figcaption>Trước PR · 30/11/2026</figcaption><a href="personal-create-before.png"><img src="personal-create-before.png" alt="Form tạo tài khoản Personal trước PR 1718"></a></figure>
+        <figure><figcaption>Sau PR #1718 · 30/11/2026</figcaption><a href="personal-create-after.png"><img src="personal-create-after.png" alt="Form tạo tài khoản Personal sau PR 1718"></a></figure>
+        <figure><figcaption>Master · 03/12/2026</figcaption><a href="personal-create-master.png"><img src="personal-create-master.png" alt="Form tạo tài khoản Personal trên master hiện tại"></a></figure>
+      </div>
+    </section>
+    <section id="business">
+      <h2>6. Tạo tài khoản Business</h2>
+      <p class="desc">Mở <code>/register</code>, chọn Business rồi bấm NEXT. Bước chọn vai trò xác nhận đúng luồng; form Create New Account dùng chung bố cục với Personal và có dòng Terms/Privacy trong cả ba bản.</p>
+      <h3>Bước chọn Business</h3>
+      <div class="compare">
+        <figure><figcaption>Trước PR · 30/11/2026</figcaption><a href="business-select-before.png"><img src="business-select-before.png" alt="Chọn Business trước PR 1718"></a></figure>
+        <figure><figcaption>Sau PR #1718 · 30/11/2026</figcaption><a href="business-select-after.png"><img src="business-select-after.png" alt="Chọn Business sau PR 1718"></a></figure>
+        <figure><figcaption>Master · 03/12/2026</figcaption><a href="business-select-master.png"><img src="business-select-master.png" alt="Chọn Business trên master hiện tại"></a></figure>
+      </div>
+      <h3>Form Create New Account · Business</h3>
+      <div class="compare">
+        <figure><figcaption>Trước PR · 30/11/2026</figcaption><a href="business-create-before.png"><img src="business-create-before.png" alt="Form tạo tài khoản Business trước PR 1718"></a></figure>
+        <figure><figcaption>Sau PR #1718 · 30/11/2026</figcaption><a href="business-create-after.png"><img src="business-create-after.png" alt="Form tạo tài khoản Business sau PR 1718"></a></figure>
+        <figure><figcaption>Master · 03/12/2026</figcaption><a href="business-create-master.png"><img src="business-create-master.png" alt="Form tạo tài khoản Business trên master hiện tại"></a></figure>
+      </div>
+    </section>
+    <p class="note">Phạm vi: giao diện biểu mẫu trước khi gửi mã hoặc bấm Register. Ba bản dùng cùng cấu hình API staging để tải tùy chọn đăng ký Customer; chưa kiểm tra gửi mã, xác minh OTP hoặc tạo tài khoản. Ảnh Customer đăng nhập chụp header và form ở viewport 375 × 1000 để loại phần quảng bá tự đổi slide; ảnh đăng ký và tạo tài khoản chụp toàn trang ở viewport 375 × 667. Nội dung đăng ký Customer trong hai cột sau trông giống nhau ở trạng thái đã tải xong; so sánh ảnh tĩnh không kiểm chứng hành vi tải dữ liệu.</p>
+  </main>
+</body>
+</html>
