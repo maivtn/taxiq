@@ -6769,3 +6769,100 @@ input { touch-action: manipulation; }
 .industry-mobile-dialog{position:fixed;margin:0 14px 0 auto;left:14px;right:0;width:min(600px,calc(100vw - 28px));z-index:10000;box-shadow:0 16px 50px #2d174333;border:1px solid #d8c7f5;border-radius:16px;padding:20px;overflow:auto}.industry-mobile-dialog h2{font-size:21px;margin:5px 0 12px}.industry-mobile-dialog>p{font-size:14px}.industry-mobile-dialog .bc-close{font-size:24px}
 [data-mobile-categories][aria-expanded=true]{background:#6639cf!important;color:#fff!important}
 @media(prefers-reduced-motion:no-preference){.industry-mobile-dialog[open]{animation:industry-unfold .16s ease-out}@keyframes industry-unfold{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}}
+
+/* Let the mobile discovery proof grow with its copy instead of reserving a fixed gap. */
+@media (max-width: 720px) {
+  #discover .discover-visual-copy {
+    padding-bottom: 0 !important;
+  }
+
+  #discover .discover-hero-assurance {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+  }
+
+  #discover .discover-hero-stats {
+    gap: 0;
+    margin-top: 20px;
+  }
+
+  #discover .discover-hero-stats > span {
+    padding: 0 12px;
+    border-left: 1px solid #e5dcf0;
+  }
+
+  #discover .discover-hero-stats > span:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  #discover .discover-hero-stats strong {
+    font-size: 20px !important;
+    line-height: 1.2;
+  }
+
+  #discover .discover-hero-stats small {
+    margin-top: 4px;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+  }
+
+  #discover .discover-hero-stats > em {
+    margin-top: 14px;
+    font-size: 11px !important;
+  }
+
+  #discover .discover-live-proof {
+    position: relative;
+    inset: auto;
+    width: calc(100% - 40px);
+    min-height: 0;
+    margin: 0 20px 20px;
+    padding: 16px;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    gap: 10px 12px;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  #discover .discover-live-proof > div:not(.discover-live-proof-icon) {
+    display: contents;
+  }
+
+  #discover .discover-live-proof-icon {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  #discover .discover-live-proof small {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+
+  #discover .discover-live-proof b {
+    position: static;
+    grid-column: 3;
+    grid-row: 1;
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  #discover .discover-live-proof strong,
+  #discover .discover-live-proof p {
+    grid-column: 1 / -1;
+  }
+
+  #discover .discover-live-proof strong {
+    margin-top: 2px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  #discover .discover-live-proof p {
+    margin: 0;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+}
