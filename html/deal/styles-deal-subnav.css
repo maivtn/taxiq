@@ -6988,3 +6988,119 @@ input { touch-action: manipulation; }
     line-height: 1.3 !important;
   }
 }
+
+/* Use a denser scale for the remaining Discover sections on phones. */
+@media (max-width: 720px) {
+  #discover p,
+  #discover blockquote {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+
+  #discover h2 { font-size: 22px !important; }
+  #discover h3 { font-size: 18px !important; }
+
+  #discover :is(.discover-connection-strip, .discover-feature-grid, .discover-rails,
+    .audience-paths, .business-conversion, .platform-proof, .landing-final-cta) {
+    margin-top: 14px;
+  }
+
+  #discover .discover-connection-strip {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  #discover .discover-connection-strip .utility-copy strong { font-size: 13px !important; }
+  #discover .discover-connection-strip .utility-copy > div > span { font-size: 12px !important; line-height: 1.4 !important; }
+  #discover .discover-connection-strip .verified-dot { width: 24px; height: 24px; }
+  #discover .discover-connection-strip .utility-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px !important; }
+  #discover .discover-connection-strip .utility-action:last-child { grid-column: 1 / -1; }
+  #discover .discover-connection-strip .utility-action {
+    min-height: 40px !important;
+    gap: 5px;
+    padding: 5px 7px;
+    font-size: 12px !important;
+  }
+  #discover .discover-connection-strip .utility-action > span.connection-action-icon { width: 26px; height: 26px; }
+  #discover .discover-connection-strip .connection-action-label { font-size: 11px; line-height: 1.25; }
+
+  #discover .discover-feature-grid { gap: 10px; }
+  #discover .discover-sponsored { min-height: 245px; border-radius: 18px; }
+  #discover .discover-sponsored .spotlight-copy { right: 14px; bottom: 14px; left: 14px; }
+  #discover .discover-sponsored .spotlight-copy h2 { font-size: 20px !important; }
+  #discover .discover-sponsored .spotlight-copy p { margin-bottom: 8px; font-size: 12px !important; }
+  #discover .discover-sponsored .spotlight-topline { top: 10px; left: 10px; }
+  #discover .discover-sponsored .spotlight-topline > span { padding: 5px 7px; font-size: 10px; }
+
+  #discover .search-panel { min-height: 0; gap: 5px; margin-top: 14px; padding: 8px; border-radius: 16px; }
+  #discover .search-field { gap: 8px; padding: 6px 8px; }
+  #discover .search-field small { font-size: 10px !important; }
+  #discover .search-button,
+  #discover .landing-location-button { min-height: 42px; font-size: 13px; }
+
+  #discover .discover-rails { gap: 8px; }
+  #discover .discover-rails > :is(a, button) {
+    grid-template-columns: 34px minmax(0, 1fr) 20px;
+    gap: 8px !important;
+    min-height: 78px;
+    padding: 10px 12px !important;
+    border-radius: 13px;
+  }
+  #discover .discover-rails > * > span:first-child { width: 34px !important; height: 34px !important; }
+  #discover .discover-rails strong { font-size: 15px !important; line-height: 1.25 !important; }
+  #discover .discover-rails em { font-size: 12px !important; line-height: 1.3 !important; }
+  #discover .discover-rails small { font-size: 10px !important; line-height: 1.2 !important; }
+
+  #discover .audience-paths,
+  #discover .business-conversion,
+  #discover .platform-proof { padding: 14px 12px; border-radius: 18px; }
+  #discover .audience-paths > header { margin-bottom: 14px; }
+  #discover .audience-paths > header h2,
+  #discover .business-conversion-head h2,
+  #discover .platform-proof-head h2 { font-size: 22px !important; line-height: 1.2 !important; }
+  #discover .audience-path { padding: 12px; border-radius: 16px; }
+  #discover .audience-path-title { grid-template-columns: 34px minmax(0, 1fr); gap: 9px; }
+  #discover .audience-path-title > span { width: 34px; height: 34px; border-radius: 10px; }
+  #discover .audience-path-title h3 { margin-top: 3px; font-size: 18px !important; }
+  #discover .audience-path ol { gap: 7px; margin: 13px 0; }
+  #discover .audience-path li { grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 9px !important; border-radius: 11px; }
+  #discover .audience-path li > b { width: 26px; height: 26px; }
+  #discover .audience-path li strong { font-size: 13px !important; line-height: 1.35 !important; }
+  #discover .audience-path li small { margin-top: 2px; font-size: 12px !important; line-height: 1.4 !important; }
+  #discover .audience-path-actions { gap: 6px; }
+  #discover .audience-path-actions :is(a, button) { min-height: 40px !important; padding: 7px 9px; font-size: 12px !important; }
+
+  #discover .business-conversion-head { margin-bottom: 13px; }
+  #discover :is(.growth-estimate, .business-start-form) { padding: 12px !important; border-radius: 16px; }
+  #discover .growth-estimate-title > strong { font-size: 26px; }
+  #discover #landingTrafficRange { margin: 16px 0 12px; }
+  #discover .growth-estimate-metrics { gap: 7px; }
+  #discover .growth-estimate-metrics article { padding: 10px !important; border-radius: 11px; }
+  #discover .growth-estimate-metrics strong { font-size: 20px !important; }
+  #discover .growth-estimate-metrics span { margin-top: 3px; font-size: 12px !important; }
+  #discover .growth-estimate-note { margin-top: 10px; font-size: 12px !important; }
+  #discover .business-start-form { gap: 9px; }
+  #discover .business-start-form label { gap: 4px; font-size: 12px; }
+  #discover .business-start-form :is(input, select) { min-height: 44px !important; }
+  #discover .business-start-form button { min-height: 42px !important; font-size: 13px !important; }
+
+  #discover .platform-proof-head > button { min-height: 40px; padding-inline: 12px; }
+  #discover .platform-network-stats { margin-top: 13px; }
+  #discover .platform-network-stats article { min-height: 72px; padding: 9px; }
+  #discover .platform-proof-grid { gap: 9px; margin-top: 14px; }
+  #discover :is(.community-voices, .merchant-outcomes) { padding: 12px; border-radius: 16px; }
+  #discover .community-voice-list { gap: 7px; margin-top: 11px; }
+  #discover .community-voice-list article { padding: 10px; }
+  #discover .community-voice-list blockquote { margin: 8px 0 6px; font-size: 14px !important; line-height: 1.5 !important; }
+  #discover .merchant-outcome-funnel { gap: 8px; margin-top: 13px; }
+  #discover .merchant-revenue-result { margin-top: 13px; padding: 12px; }
+  #discover .merchant-revenue-result > strong { font-size: 27px !important; }
+
+  #discover .landing-final-cta { gap: 13px; padding: 15px 13px; border-radius: 18px; }
+  #discover .landing-final-cta h2 { font-size: 21px !important; }
+  #discover .landing-final-cta > div:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  #discover .landing-final-cta :is(a, button) { min-height: 40px !important; padding: 6px 8px; font-size: 12px !important; }
+
+  body.landing-discover-mode .landing-mobile-cta.landing-mobile-cta { gap: 6px !important; padding: 6px 8px !important; }
+  body.landing-discover-mode .landing-mobile-cta.landing-mobile-cta :is(a, button) { min-height: 40px !important; font-size: 12px !important; }
+}
