@@ -6773,25 +6773,34 @@ input { touch-action: manipulation; }
 /* Keep the mobile hero compact while leaving every discovery action visible. */
 @media (max-width: 720px) {
   #discover .discover-visual-copy {
+    padding-top: 244px !important;
     padding-bottom: 0 !important;
   }
 
   #discover .discover-trust-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px !important;
-    margin-bottom: 10px;
+    position: absolute;
+    z-index: 2;
+    top: 14px;
+    left: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    width: 240px;
+    max-width: calc(100% - 28px);
+    gap: 4px !important;
+    margin: 0;
   }
 
   #discover .discover-trust-row > span {
-    grid-column: auto;
-    min-height: 52px;
-    flex-direction: column;
-    gap: 2px;
-    padding: 5px 4px !important;
-    border-radius: 12px;
+    max-width: 100%;
+    min-height: 24px;
+    flex-direction: row;
+    gap: 4px;
+    padding: 4px 7px !important;
+    border-radius: 999px;
     font-size: 10px !important;
     line-height: 1.2 !important;
-    text-align: center;
+    box-shadow: 0 3px 10px rgba(22, 15, 50, 0.16);
   }
 
   #discover .discover-visual-copy .eyebrow {
