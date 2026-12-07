@@ -40,6 +40,12 @@
   .ai-guide-nudge small { display: none; }
   .ai-guide-nudge .ai-guide-launch { grid-column: auto; min-height: 32px; padding: 0 9px; font-size: 11px; }
   .ai-guide-nudge > [data-ai-nudge-close] { top: 11px; right: 3px; }
+  .industry-mobile-dialog { max-height: min(620px, calc(100dvh - 90px)) !important; padding: 12px; border-radius: 14px; }
+  .industry-mobile-dialog h2 { margin: 3px 0 5px; font-size: 18px; }
+  .industry-mobile-dialog > p { margin: 0 38px 9px 0; font-size: 12px; line-height: 1.35; }
+  .industry-mobile-dialog > input { min-height: 40px; margin-bottom: 5px; padding: 8px 10px; }
+  .industry-mobile-list summary { padding: 10px 4px; font-size: 13px; line-height: 1.3; }
+  .industry-mobile-list a { min-height: 40px; padding: 9px 11px; font-size: 12px; }
 
   .dw-nearby-controls { padding: 13px !important; }
   .dw-nearby-controls .dw-heading { margin-bottom: 10px; }
