@@ -6774,7 +6774,7 @@ input { touch-action: manipulation; }
 @media (max-width: 720px) {
   #discover .discover-visual-copy {
     padding-top: 270px !important;
-    padding-bottom: 16px !important;
+    padding-bottom: 0 !important;
   }
 
   #discover .discover-visual-hero .discover-visual-image {
@@ -6790,7 +6790,25 @@ input { touch-action: manipulation; }
   }
 
   #discover .discover-carousel-controls {
-    top: 215px !important;
+    top: 12px !important;
+    right: 12px;
+    bottom: auto !important;
+    left: auto;
+    width: auto;
+    min-height: 36px !important;
+    justify-content: center;
+    padding: 2px;
+  }
+
+  #discover .discover-carousel-label {
+    display: none !important;
+  }
+
+  #discover .discover-carousel-arrow,
+  #discover .discover-carousel-pause {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
   }
 
   #discover .discover-photo-title {
@@ -6828,9 +6846,14 @@ input { touch-action: manipulation; }
   }
 
   #discover .discover-visual-copy .discover-hero-actions {
+    position: absolute;
+    z-index: 3;
+    right: 14px;
+    bottom: 10px;
+    left: 14px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px !important;
-    margin-top: 12px;
+    gap: 5px !important;
+    margin: 0;
   }
 
   #discover .discover-hero-actions > a {
@@ -6843,11 +6866,21 @@ input { touch-action: manipulation; }
   }
 
   #discover .discover-visual-copy .discover-hero-actions > :is(a, button) {
-    min-height: 44px !important;
-    gap: 4px;
-    padding: 6px 7px !important;
-    font-size: 12.5px !important;
-    line-height: 1.25 !important;
+    min-height: 36px !important;
+    gap: 3px;
+    padding: 4px 6px !important;
+    font-size: 11.5px !important;
+    line-height: 1.2 !important;
+  }
+
+  #discover .discover-visual-copy .discover-hero-actions > a {
+    min-height: 38px !important;
+  }
+
+  #discover .discover-visual-copy .discover-hero-actions [aria-hidden="true"],
+  #discover .discover-visual-copy .discover-hero-actions :is(.deal-action-icon, .deal-inline-icon) {
+    width: 14px;
+    height: 14px;
   }
 
   #discover .discover-trust-row,
