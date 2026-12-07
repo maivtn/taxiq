@@ -6858,4 +6858,100 @@ input { touch-action: manipulation; }
   #discover .discover-live-proof {
     display: none !important;
   }
+
+  #discover .discover-visual-hero + .discover-entry-grid {
+    gap: 8px !important;
+    margin-top: 8px;
+  }
+
+  #discover .discover-entry-grid .discover-entry {
+    grid-template-columns: 32px minmax(0, 1fr) 16px;
+    gap: 10px;
+    min-height: 76px !important;
+    padding: 10px 12px !important;
+    border-radius: 15px;
+  }
+
+  #discover .discover-entry .discover-entry-icon {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  #discover .discover-entry .deal-entry-svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  #discover .discover-entry small {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+
+  #discover .discover-entry strong {
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+  }
+
+  #discover .discover-entry em {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+  }
+
+  #discover .discover-for-you {
+    gap: 7px;
+    padding: 12px;
+    border-radius: 20px;
+  }
+
+  #discover .discover-for-you .discover-section-title {
+    padding-bottom: 3px;
+  }
+
+  #discover .discover-for-you .discover-section-title small {
+    font-size: 10px !important;
+  }
+
+  #discover .discover-for-you .discover-section-title h2 {
+    margin-top: 2px;
+    font-size: 21px !important;
+    line-height: 1.2 !important;
+  }
+
+  #discover .discover-for-you > a {
+    grid-template-columns: 36px minmax(0, 1fr) 14px;
+    gap: 9px !important;
+    min-height: 76px;
+    padding: 10px 11px !important;
+    border-radius: 12px;
+  }
+
+  #discover .discover-for-you .discover-mini-icon {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  #discover .discover-for-you .deal-discovery-art {
+    width: 24px;
+    height: 24px;
+  }
+
+  #discover .discover-for-you .discover-mini-icon.is-combo .deal-discovery-art {
+    width: 20px;
+    height: 20px;
+  }
+
+  #discover .discover-for-you a small {
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+  }
+
+  #discover .discover-for-you a strong {
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+  }
+
+  #discover .discover-for-you a em {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+  }
 }
