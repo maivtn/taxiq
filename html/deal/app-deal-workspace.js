@@ -4813,7 +4813,7 @@ function renderDealMatchWorkspace(query = "", areas = ["Garden Grove, California
         <div class="dw-match-section"><strong>${copy.industries}</strong><div class="dw-match-filter-selects"><div class="dw-match-select" data-dw-match-industries><label class="sr-only" id="dwMatchIndustryLabel" for="dwMatchIndustry">${copy.allIndustries}</label><select id="dwMatchIndustry" name="industry" data-dw-match-select="industry">${renderDealMatchIndustryOptions()}</select></div><div class="dw-match-select" data-dw-match-services hidden><label class="sr-only" id="dwMatchServiceLabel" for="dwMatchService">${copy.allServices}</label><select id="dwMatchService" name="service" data-dw-match-select="service" disabled>${renderDealMatchServiceOptions()}</select></div></div></div>
         <div class="dw-match-section"><strong>${copy.areaHeading}</strong><div class="dw-chip-row"><button class="dw-chip" type="button" data-dw-group="match-location" data-dw-value="near">📍 ${copy.nearMe}</button><button class="dw-chip active" type="button" data-dw-group="match-location" data-dw-value="multi">🗺️ ${copy.multiArea}</button><button class="dw-chip" type="button" data-dw-group="match-location" data-dw-value="online">🌐 ${copy.online}</button></div>
           <div class="dw-radius-row hidden" data-dw-radius-row><span>${copy.radius}</span>${[1,5,10,25].map((radius) => `<button class="dw-chip ${radius === 5 ? "active" : ""}" type="button" data-dw-group="match-radius" data-dw-value="${radius}">${radius} mi</button>`).join("")}</div>
-          <div class="dw-geo-picker" data-dw-geo-picker><select data-dw-geo-country aria-label="${copy.country}">${renderDealMatchCountryOptions()}</select><select data-dw-geo-state aria-label="${copy.state}" disabled><option value="">${copy.state}</option></select><select data-dw-geo-city aria-label="${copy.city}" disabled><option value="">${copy.city}</option></select><select data-dw-geo-area aria-label="${copy.area}" disabled><option value="">${copy.area}</option></select><button class="dw-secondary" type="button" data-dw-add-area>${copy.addArea}</button></div>
+          <button class="dw-secondary dw-geo-toggle" type="button" data-dw-geo-toggle aria-expanded="false">${copy.addArea} <span aria-hidden="true">⌄</span></button><div class="dw-geo-picker" data-dw-geo-picker><select data-dw-geo-country aria-label="${copy.country}">${renderDealMatchCountryOptions()}</select><select data-dw-geo-state aria-label="${copy.state}" disabled><option value="">${copy.state}</option></select><select data-dw-geo-city aria-label="${copy.city}" disabled><option value="">${copy.city}</option></select><select data-dw-geo-area aria-label="${copy.area}" disabled><option value="">${copy.area}</option></select><button class="dw-secondary" type="button" data-dw-add-area>${copy.addArea}</button></div>
           <div class="dw-selected-areas" data-dw-selected-areas>${selectedAreas.map((area) => renderDealMatchAreaTag(area)).join("")}</div><input type="hidden" name="areas" value="${escapeHTML(selectedAreas.join("|"))}" /><p class="dw-area-help" data-dw-area-help>${dealMatchAreaHelp(selectedAreas.length)}</p>
         </div>
       </form>
@@ -5162,6 +5162,13 @@ dealWorkspace?.addEventListener("click", (event) => {
     next.hash = route;
     history.replaceState(null, "", `${next.pathname}${next.search}${next.hash}`);
     handleRoute(route);
+    return;
+  }
+  const geoToggle = event.target.closest("[data-dw-geo-toggle]");
+  if (geoToggle) {
+    const expanded = geoToggle.getAttribute("aria-expanded") !== "true";
+    geoToggle.setAttribute("aria-expanded", String(expanded));
+    geoToggle.closest(".dw-match-section")?.classList.toggle("geo-picker-open", expanded);
     return;
   }
   const chip = event.target.closest("[data-dw-group]");

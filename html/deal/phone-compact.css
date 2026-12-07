@@ -1,0 +1,183 @@
+/* Keep the shared Deals navigation and destination views compact on phones. */
+@media (max-width: 720px) {
+  .site-header { height: 56px; gap: 8px; padding-inline: 12px; }
+  .site-header .brand-logo { width: 103px; height: 32px; }
+  .site-header .header-actions { gap: 5px; }
+  .site-header .nexora-auth-link { min-height: 36px; padding-inline: 9px; font-size: 11px; }
+  .mobile-search-category { gap: 6px; padding: 5px 12px; }
+  .mobile-search-category form,
+  .mobile-search-category > a { min-height: 40px; }
+  .mobile-search-category input { padding-block: 8px; }
+  .mobile-search-category > a { padding: 5px 8px; font-size: 11px; }
+  .deal-subnav[data-mobile-directory-nav] { min-height: 48px; padding: 4px 12px; }
+  .deal-subnav[data-mobile-directory-nav] .mobile-directory-toggle { min-height: 40px; padding: 7px 11px; font-size: 12px; }
+
+  body { padding-bottom: 67px; }
+  body .mobile-nav,
+  body.landing-discover-mode .mobile-nav { padding-block: 3px max(5px, env(safe-area-inset-bottom)); }
+  .mobile-nav > :is(a, button),
+  .mobile-nav .mobile-create { grid-template-rows: 27px 19px; gap: 2px; min-height: 52px; padding: 2px; }
+  .mobile-nav .deal-mobile-nav-icon { width: 27px; height: 27px; }
+  .mobile-nav .deal-mobile-nav-art,
+  .mobile-nav .deal-mobile-nav-svg { width: 25px; height: 25px; }
+  .mobile-nav .deal-mobile-nav-label { min-height: 19px; font-size: 9px; line-height: 1.15; }
+  body.landing-discover-mode .landing-mobile-cta { display: none !important; }
+  .ai-guide-fab,
+  body.landing-discover-mode .ai-guide-fab { bottom: calc(68px + env(safe-area-inset-bottom)) !important; }
+  .ai-guide-nudge,
+  body.landing-discover-mode .ai-guide-nudge {
+    right: 9px;
+    bottom: calc(114px + env(safe-area-inset-bottom));
+    left: 9px;
+    width: auto;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    gap: 7px;
+    padding: 8px 32px 8px 8px;
+    border-radius: 13px;
+  }
+  .ai-guide-nudge > span { width: 30px; height: 30px; border-radius: 9px; font-size: 15px; }
+  .ai-guide-nudge strong { font-size: 11px; }
+  .ai-guide-nudge small { display: none; }
+  .ai-guide-nudge .ai-guide-launch { grid-column: auto; min-height: 32px; padding: 0 9px; font-size: 11px; }
+  .ai-guide-nudge > [data-ai-nudge-close] { top: 11px; right: 3px; }
+
+  .dw-nearby-controls { padding: 13px !important; }
+  .dw-nearby-controls .dw-heading { margin-bottom: 10px; }
+  .dw-nearby-layout > .dw-card:first-child { padding: 12px; }
+  .dw-nearby-layout .dw-radar { min-height: 205px !important; }
+  .dw-radar::before { width: 220px; height: 220px; }
+  .dw-radar::after { width: 125px; height: 125px; }
+  .dw-radar-center { width: 43px; height: 43px; }
+  .dw-pin { width: 28px; height: 28px; font-size: 13px; }
+  .dw-opening-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 7px; }
+  .dw-opening-mini { min-height: 82px; padding: 10px; border-radius: 12px; }
+  .dw-opening-mini strong { font-size: 15px; }
+  .dw-opening-mini b { margin-top: 2px; font-size: 12px; }
+  .dw-opening-mini span { margin-top: 2px; font-size: 10px; }
+
+  .dw-opening-page { padding: 14px; }
+  .dw-opening-page .dw-heading h1 { font-size: 21px; }
+  .dw-opening-page .dw-heading p { font-size: 12px; line-height: 1.4; }
+  .dw-opening-page .dw-chip-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 3px; }
+  .dw-opening-page .dw-chip { flex: none; min-height: 34px; padding-inline: 10px; font-size: 11px; }
+  .dw-opening-list { gap: 10px; margin-top: 12px; }
+  .dw-opening-row { grid-template-columns: 42px minmax(0, 1fr); gap: 9px; padding: 11px; border-left-width: 4px; border-radius: 14px; }
+  .dw-opening-icon { width: 40px; height: 40px; border-radius: 11px; font-size: 21px; }
+  .dw-opening-copy { min-width: 0; }
+  .dw-opening-copy h3 { margin: 2px 0; font-size: 17px; line-height: 1.2; }
+  .dw-opening-copy > p { font-size: 12px; line-height: 1.3; }
+  .dw-opening-offer { margin-top: 7px; padding: 8px; font-size: 12px; line-height: 1.3; }
+  .dw-opening-offer p { margin: 2px 0; }
+  .dw-opening-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+  .dw-opening-actions .dw-primary { grid-column: 1 / -1; }
+  .dw-opening-actions button { min-width: 0; min-height: 36px; padding: 5px 7px; font-size: 11px; line-height: 1.2; }
+
+  .dw-lm-head { gap: 7px; padding: 12px; }
+  .dw-lm-title { gap: 8px; }
+  .dw-lm-bolt { width: 36px; height: 36px; font-size: 20px; }
+  .dw-lm-title h1 { font-size: 19px; }
+  .dw-lm-title p { font-size: 12px; line-height: 1.35; }
+  .dw-lm-head .dw-live { margin-top: 2px; }
+  .dw-lm-customer { gap: 11px; padding-block: 12px; }
+  .dw-lm-customer-hero { gap: 9px; padding: 15px; border-radius: 16px; }
+  .dw-lm-customer-hero h2 { margin: 4px 0; font-size: 22px; line-height: 1.16; }
+  .dw-lm-customer-hero p { font-size: 12px; line-height: 1.4; }
+  .dw-lm-location { min-height: 43px; gap: 6px; padding: 7px 9px; border-radius: 11px; }
+  .dw-lm-filterbar:has(.dw-lm-select) { gap: 8px; padding: 10px; }
+  .dw-lm-card-visual { min-height: 96px; padding: 10px; }
+  .dw-lm-card-visual > span { width: 34px; height: 34px; font-size: 23px; }
+  .dw-lm-card-body { padding: 11px; }
+  .dw-lm-card-body h3 { min-height: 0; margin: 7px 0 3px; font-size: 16px; }
+  .dw-lm-card-body > p { margin-top: 5px; line-height: 1.4; }
+  .dw-lm-card-price { margin-top: 8px; padding-top: 8px; }
+  .dw-lm-card-price strong { font-size: 21px; }
+
+  .dw-match-box { padding: 13px; }
+  .dw-match-box .dw-heading p { font-size: 12px; line-height: 1.4; }
+  .dw-match-box .dw-match-section { padding-top: 9px; }
+  .dw-match-box .dw-match-section > strong { margin-bottom: 6px; font-size: 11px; }
+  .dw-match-box .dw-chip-row { gap: 5px; }
+  .dw-match-box .dw-chip { min-height: 34px; padding-inline: 9px; font-size: 11px; }
+  .dw-geo-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 36px; margin-top: 7px; font-size: 11px; }
+  .dw-match-section:not(.geo-picker-open) > .dw-geo-picker { display: none !important; }
+  .dw-match-section:has(> .dw-geo-picker.hidden) > .dw-geo-toggle { display: none; }
+  .dw-match-section.geo-picker-open > .dw-geo-toggle span { transform: rotate(180deg); }
+  .dw-geo-picker { gap: 6px; margin-top: 7px; }
+  .dw-geo-picker select { min-height: 42px; }
+  .dw-selected-areas { margin-top: 7px; }
+
+  .dw-category-card.dw-category-featured { min-height: 140px !important; }
+  .dw-category-card { min-height: 80px !important; padding: 9px !important; }
+  .deal-card .deal-visual { min-height: 130px; height: 130px; }
+  .deal-card[data-id] .deal-body { padding: 10px; }
+  .deal-card[data-id] h3 { margin: 6px 0; font-size: 15px; }
+  .deal-card[data-id] .deal-footer { margin-top: 7px; padding-top: 7px; }
+
+  .nd-hero { min-height: 0; margin-bottom: 12px; }
+  .nd-hero > img { height: 155px; }
+  .nd-hero-shade { background: linear-gradient(180deg, transparent 0, transparent 120px, #fff 155px); }
+  .nd-hero-copy { padding: 173px 15px 15px !important; }
+  .nd-hero h1 { margin: 5px 0; font-size: 22px; line-height: 1.15; }
+  .nd-hero-copy > p { margin: 6px 0; font-size: 12px; line-height: 1.4; }
+  .nd-hero-tags { gap: 6px; margin-top: 9px; font-size: 10px; }
+  .nd-image-note { top: 122px; }
+  .nd-search-card { padding: 14px !important; }
+  .nd-search-card h2 { margin: 5px 0 8px; font-size: 20px; }
+  .nd-search-intro,
+  .nd-coverage-note { font-size: 11px; line-height: 1.4; }
+  .nd-search-card .nv-launch { min-height: 42px; margin-bottom: 10px; padding: 8px 10px; font-size: 12px; }
+  .nd-search-card .dw-search { gap: 6px; }
+  .nd-search-card .dw-search > .dw-primary,
+  .nd-search-card .nd-nearby { min-height: 40px; }
+  .nd-assistant { padding: 12px; }
+  .nd-assistant-details > summary { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px 8px; padding-right: 20px; list-style: none; cursor: pointer; }
+  .nd-assistant-details > summary::-webkit-details-marker { display: none; }
+  .nd-assistant-details > summary::after { content: '⌄'; position: absolute; top: 8px; right: 0; font-size: 19px; }
+  .nd-assistant-details[open] > summary::after { transform: rotate(180deg); }
+  .nd-assistant-details > summary .nd-ai-orb { grid-row: 1 / 3; width: 32px; height: 32px; margin: 0; font-size: 17px; }
+  .nd-assistant-details > summary .nd-eyebrow { align-self: end; font-size: 9px; }
+  .nd-assistant-details > summary h2 { margin: 0; font-size: 17px; line-height: 1.2; }
+  .nd-assistant-details[open] > summary { margin-bottom: 10px; }
+  .nd-assistant .nd-ai-suggestions { margin: 10px 0; }
+  .nd-assistant .nd-ai-suggestions button { padding: 8px 10px; }
+
+  .ai-guide-dialog { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); border-radius: 18px; }
+  .ai-guide-head { gap: 9px; padding: 15px 52px 13px 14px; }
+  .ai-guide-mark { width: 34px; height: 34px; border-radius: 10px; font-size: 16px; }
+  .ai-guide-head h2 { margin: 3px 0; font-size: 19px; }
+  .ai-guide-head p { font-size: 11px; line-height: 1.35; }
+  .ai-guide-steps li { padding-block: 7px; }
+  .ai-guide-message { padding: 9px; }
+  .ai-guide-options { gap: 5px; }
+  .ai-guide-options button,
+  .ai-guide-options button:last-child { min-height: 52px; padding: 7px; }
+  .ai-guide-options button > span { width: 30px; height: 30px; }
+
+  #oneqrDialog .oneqr-stage-nav { padding-block: 5px; }
+  #oneqrDialog .oneqr-stage-nav button { min-height: 55px; padding: 5px; }
+  #oneqrDialog .oneqr-stage-nav button > span { width: 21px; height: 21px; }
+  #oneqrDialog .oneqr-stage-nav strong { font-size: 10px; line-height: 1.2; }
+  #oneqrDialog .oneqr-demo-label { padding-block: 7px; }
+  #oneqrDialog .oneqr-merchant { gap: 8px; padding: 12px; }
+  #oneqrDialog .oneqr-logo { width: 38px; height: 38px; font-size: 20px; }
+  #oneqrDialog .oneqr-merchant h2 { font-size: 18px; }
+  #oneqrDialog .oneqr-merchant span { font-size: 10px; }
+  #oneqrDialog .oneqr-trust { padding: 7px 12px; font-size: 11px; }
+  #oneqrDialog .oneqr-tabs { padding: 7px 9px 0; }
+  #oneqrDialog .oneqr-tabs button { padding: 7px 4px; font-size: 10px; }
+  #oneqrDialog .oneqr-view { padding: 8px 9px; }
+  #oneqrDialog .oneqr-hero { padding: 12px; border-radius: 13px; }
+  #oneqrDialog .oneqr-hero h3 { margin: 4px 0; font-size: 18px; }
+  #oneqrDialog .oneqr-hero p { margin-bottom: 7px; font-size: 11px; line-height: 1.4; }
+
+  .deal-dialog-visual { height: 170px; min-height: 170px; }
+  .deal-dialog-content { padding: 15px 14px; }
+  .deal-dialog-content h2 { font-size: 20px; }
+  .detail-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .detail-facts > :last-child { grid-column: 1 / -1; }
+  .detail-facts > div { padding: 9px; }
+}
+
+@media (min-width: 721px) {
+  .dw-geo-toggle { display: none; }
+}
