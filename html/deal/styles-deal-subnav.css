@@ -6773,61 +6773,34 @@ input { touch-action: manipulation; }
 /* Keep the mobile hero compact while leaving every discovery action visible. */
 @media (max-width: 720px) {
   #discover .discover-visual-copy {
-    padding-top: 350px !important;
+    padding-top: 280px !important;
     padding-bottom: 0 !important;
   }
 
   #discover .discover-visual-hero .discover-visual-image {
-    height: 340px !important;
+    height: 270px !important;
   }
 
   #discover .discover-visual-hero::before {
     inset: 0 0 auto;
-    height: 340px;
+    height: 270px;
     background:
       linear-gradient(90deg, rgba(13, 10, 32, 0.86), rgba(13, 10, 32, 0.48) 50%, transparent 85%),
       linear-gradient(180deg, transparent 75%, #fff 100%) !important;
   }
 
   #discover .discover-carousel-controls {
-    top: 285px !important;
+    top: 215px !important;
   }
 
   #discover .discover-trust-row {
-    position: absolute;
-    z-index: 2;
-    top: 12px;
-    left: 12px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    width: 220px;
-    max-width: calc(100% - 28px);
-    gap: 3px !important;
-    margin: 0;
-  }
-
-  #discover .discover-trust-row > span {
-    max-width: 100%;
-    min-height: 20px;
-    flex-direction: row;
-    gap: 3px;
-    padding: 2px 5px !important;
-    border-radius: 999px;
-    font-size: 9px !important;
-    line-height: 1.15 !important;
-    box-shadow: 0 3px 10px rgba(22, 15, 50, 0.16);
-  }
-
-  #discover .discover-trust-row .deal-action-icon {
-    width: 12px;
-    height: 12px;
+    display: none !important;
   }
 
   #discover .discover-photo-title {
     position: absolute;
     z-index: 2;
-    top: 73px;
+    top: 24px;
     left: 20px;
     width: calc(50% - 20px);
     max-width: calc(50% - 20px);
