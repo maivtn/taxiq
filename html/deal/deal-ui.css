@@ -47,6 +47,7 @@ body{min-width:0}
 .discover-entry .deal-entry-arrow{display:block;width:16px;height:16px}
 .deal-industry-icon{display:inline-block;width:24px;height:24px;object-fit:contain;flex-shrink:0;vertical-align:middle}
 .dw-category-icon .deal-industry-icon{width:32px;height:32px}
+.dw-opening-icon > .deal-industry-icon{width:min(90%,60px);height:min(90%,60px)}
 /* Cycle the pastel palette across the industry cards visible after filtering. */
 .dw-category-card[data-category-tone="peach"]{--category-surface:#fff0e5;--category-border:#f4d1b7}
 .dw-category-card[data-category-tone="sky"]{--category-surface:#eaf5ff;--category-border:#bdddf2}
