@@ -4424,13 +4424,19 @@ function workspaceDealText(deal, field) {
   return english[deal.id]?.[field] || deal[field];
 }
 
+const workspaceOfferIcons = {
+  deal: "./assets/deal-tag-3d.webp",
+  coupon: "./assets/coupon-ticket-3d.webp",
+};
+
 function workspaceDealIcon(name, size = 16) {
-  return `<img class="deal-ticket-icon" src="../assets/icon-oneqr/issue-2040-oneqr-${name}-3d.png" alt="" width="${size}" height="${size}" draggable="false" />`;
+  const src = workspaceOfferIcons[name] || `../assets/icon-oneqr/issue-2040-oneqr-${name}-3d.png`;
+  return `<img class="deal-ticket-icon" src="${src}" alt="" width="${size}" height="${size}" draggable="false" />`;
 }
 
 function workspaceDealCard(deal) {
   const offerClass = getOfferClassification(deal);
-  const offerIcon = offerClass.isCoupon ? "ticket" : "tag";
+  const offerIcon = offerClass.type;
   const progress = offerClass.isCoupon ? Math.max(12, Math.min(88, (offerClass.inventory / 18) * 100)) : 100;
   return `<article class="dw-ticket ${offerClass.type}-offer" data-dw-deal-card data-deal-id="${escapeHTML(deal.id)}" data-search="${escapeHTML(`${deal.title} ${workspaceDealText(deal, "title")} ${deal.salon} ${deal.category}`.toLocaleLowerCase("vi"))}">
     <div class="dw-ticket-art"><div>${workspaceDealIcon(offerIcon, 28)}<strong>$${escapeHTML(deal.price)}</strong><small>${escapeHTML(deal.discount || workspaceCopy("GIÁ ĐẶC BIỆT", "SPECIAL PRICE"))}</small></div></div>
@@ -4442,7 +4448,7 @@ function workspaceDealCard(deal) {
         <span>${workspaceDealIcon("clock", 14)}${escapeHTML(workspaceDealText(deal, "deadline"))}</span>
         <span>${workspaceDealIcon("circle-check", 14)}${workspaceCopy("Đã xác minh", "Verified")}</span>
       </div>
-      ${offerClass.isCoupon ? `<div class="dw-progress" title="${workspaceCopy(`Còn ${offerClass.inventory} lượt`, `${offerClass.inventory} left`)}"><i style="--progress:${progress}%"></i></div>` : `<div class="dw-unlimited">${workspaceDealIcon("tag", 14)}${workspaceCopy("Deal banner · Không giới hạn số lượng", "Deal banner · Unlimited availability")}</div>`}
+      ${offerClass.isCoupon ? `<div class="dw-progress" title="${workspaceCopy(`Còn ${offerClass.inventory} lượt`, `${offerClass.inventory} left`)}"><i style="--progress:${progress}%"></i></div>` : `<div class="dw-unlimited">${workspaceDealIcon(offerIcon, 14)}${workspaceCopy("Deal banner · Không giới hạn số lượng", "Deal banner · Unlimited availability")}</div>`}
       <div class="dw-ticket-actions">
         <button class="dw-primary ${offerClass.isCoupon ? "red" : "green"}" type="button" data-open="${escapeHTML(deal.id)}">${workspaceDealIcon(offerIcon)}${offerClass.isCoupon ? workspaceCopy("Lấy coupon", "Get coupon") : workspaceCopy("Xem deal", "View deal")}</button>
         <button class="dw-secondary" type="button" data-save="${escapeHTML(deal.id)}" aria-pressed="${savedDeals.has(deal.id)}" aria-label="${workspaceCopy("Lưu deal", "Save deal")}">${workspaceDealIcon("heart")}</button>
