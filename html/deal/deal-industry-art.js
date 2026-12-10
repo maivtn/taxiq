@@ -22,9 +22,15 @@
     "yoga",
   ]);
   const aliases = { cosmetics: 'cosmetic', boba: 'drink', education: 'edu', events: 'event', business: 'biz' };
+  // Prototype industries without a dedicated icon in this VlinkPay pack.
+  const groupFallbacks = {
+    wellness: 'health', meditation: 'health', sauna: 'health',
+    homestay: 'travel', resort: 'travel', vacationrental: 'travel', camping: 'travel',
+    farmersmarket: 'shop', nightmarket: 'shop', wholesale: 'shop', headspa: 'beauty',
+  };
   window.NEXORA_DEAL_INDUSTRY_ART = (key, fallback) => {
     const group = key.startsWith('group:') ? key.slice(6) : key.endsWith('_other') ? key.slice(0, -6) : '';
-    const names = group ? ['section-' + (aliases[group] || group)] : [key, aliases[key], fallback];
+    const names = group ? ['section-' + (aliases[group] || group)] : [key, aliases[key], fallback, 'section-' + groupFallbacks[key]];
     const name = names.find(item => available.has(item));
     return name ? new URL(name + '.webp', base).href : null;
   };
