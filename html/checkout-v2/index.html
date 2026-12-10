@@ -84,6 +84,25 @@
     </section>
   </main>
 
+  <dialog id="service-details-dialog" class="service-details-dialog" aria-labelledby="service-details-title">
+    <div class="service-details-panel">
+      <img id="service-details-photo" class="service-details-photo" alt="" hidden>
+      <div class="service-details-content">
+        <header class="service-details-header">
+          <div>
+            <p id="service-details-category"></p>
+            <h2 id="service-details-title"></h2>
+          </div>
+          <button id="close-service-details" type="button" aria-label="Close" autofocus>×</button>
+        </header>
+        <div class="service-details-meta">
+          <strong id="service-details-price" class="service-price"></strong>
+          <span id="service-details-duration" class="service-duration"></span>
+        </div>
+        <p id="service-details-description" class="service-details-description" hidden></p>
+      </div>
+    </div>
+  </dialog>
   <dialog id="add-services-dialog" class="add-services-dialog" aria-labelledby="add-services-title">
     <div class="add-services-panel">
       <div class="add-services-header"><h2 id="add-services-title">Add Services</h2><button id="close-add-services" type="button" aria-label="Close">×</button></div>

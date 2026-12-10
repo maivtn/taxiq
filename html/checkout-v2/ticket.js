@@ -14,6 +14,37 @@
     { category: 'Additional', items: [['Hot Stone Massage Added on', 10, 10], ['Shellac Polish Change Hand', 25, 20]] },
     { category: 'Waxing Services', items: [['Eyebrow Wax', 15, 15], ['Lip Wax', 10, 10]] },
   ];
+  const serviceDetails = {
+    Manicure: {
+      'Milk & Honey': {
+        description: 'A warm milk and honey hand treatment with exfoliation, warm towels wrapped with paraffin wax, a hand massage, and collagen gloves.',
+        photo: './milk-and-honey.webp',
+      },
+      'Gel Shellac Manicure': {
+        description: 'Nail trimming, cuticle grooming, and a relaxing hand massage.',
+      },
+      'Deluxe Manicure': {
+        description: 'A deluxe manicure featuring exfoliation of dead skin, two warm towels wrapped with a mask, a gentle massage, and polish in your preferred color.',
+      },
+      'Classic Manicure': {
+        description: 'Nail shaping, cuticle care, a light massage, and polish in your choice of color.',
+      },
+    },
+    Pedicure: {
+      'Bitcoin 24k Gold': {
+        description: 'A gold-infused pedicure that nourishes, detoxifies, supports circulation, and leaves the skin hydrated and silky smooth. Includes: bath bomb, shea sugar scrub, collagen mask, butter lotion, paraffin treatment, soothing hot stone massage, collagen sock wrap and hot towel.',
+      },
+      'Paris Pearl': {
+        description: 'Pearl powder delivers calcium, protein, and amino acids for brighter, silky-smooth skin. Includes a pearl-infused soak, sugar scrub, hydrating mask with hot towels, paraffin wax treatment, and a massage with pearly lotion.',
+      },
+      'Milk and Honey': {
+        description: 'A warm milk soak, exfoliation, leg mask wrap, calming hot towel application, and massage to rejuvenate the legs and feet.',
+      },
+      'Classic Pedicure': {
+        description: 'Soaking, trimming, cuticle care, exfoliation, callus removal, and a soothing massage with a hot towel.',
+      },
+    },
+  };
   const technicians = [
     { name: 'JADE', nextTurn: true },
     { name: 'ANDY', level: 'Level 1' },
@@ -76,6 +107,7 @@
   const count = () => allLines().filter(filled).length + allLines().reduce((sum, item) => sum + visibleAddons(item).length, 0);
   const findLine = id => { for (const group of state.groups) { const item = group.lines.find(line => line.id === id); if (item) return { group, item }; } return null; };
   const findGroup = id => state.groups.find(group => group.id === id);
+  const findCatalogService = (category, name) => catalog.find(group => group.category === category)?.items.find(([itemName]) => itemName === name);
 
   function renderCatalog() {
     document.querySelector('.catalog-card').classList.toggle('selecting-service', Boolean(state.replacingLineId || state.addonTargetLineId));
@@ -84,9 +116,46 @@
     const sections = catalog.filter(group => state.category === 'All' || group.category === state.category).map(group => {
       const items = group.items.filter(item => !query || item[0].toLowerCase().includes(query) || group.category.toLowerCase().includes(query));
       if (!items.length) return '';
-      return `<section><div class="service-category-title">${escape(group.category.toUpperCase())}</div><div class="service-grid">${items.map(([name, price, duration]) => `<button class="service-tile" type="button" data-add-service="${escape(group.category)}|${escape(name)}"><strong>${escape(name)}</strong><em>${money(price)}</em><small>${duration} min</small><b aria-hidden="true">+</b></button>`).join('')}</div></section>`;
+      const tiles = items.map(([name, price, duration]) => {
+        const serviceKey = escape(`${group.category}|${name}`);
+        const details = serviceDetails[group.category]?.[name];
+        const photo = details?.photo ? `<img class="service-tile-photo" src="${escape(details.photo)}" alt="" loading="lazy">` : '';
+        return `<article class="service-tile">
+          <button class="service-tile-add" type="button" data-add-service="${serviceKey}" aria-label="+ Add ${escape(name)}">
+            ${photo}
+            <span class="service-tile-info">
+              <strong>${escape(name)}</strong><span class="service-tile-plus" aria-hidden="true">+</span>
+              <span class="service-tile-meta"><span class="service-price">${money(price)}</span><span class="service-duration">${duration} min</span></span>
+            </span>
+          </button>
+          ${details ? `<button class="service-tile-details" type="button" data-service-details="${serviceKey}" aria-haspopup="dialog">View details</button>` : ''}
+        </article>`;
+      }).join('');
+      return `<section><h3 class="service-category-title">${escape(group.category.toUpperCase())}</h3><div class="service-grid">${tiles}</div></section>`;
     }).join('');
     $('service-list').innerHTML = sections;
+  }
+
+  function openServiceDetails(category, name) {
+    const service = findCatalogService(category, name);
+    const details = serviceDetails[category]?.[name];
+    if (!service || !details) return;
+
+    const [, price, duration] = service;
+    const dialog = $('service-details-dialog');
+    const photo = $('service-details-photo');
+    const description = $('service-details-description');
+    photo.hidden = !details.photo;
+    if (details.photo) photo.src = details.photo;
+    else photo.removeAttribute('src');
+    description.textContent = details.description || '';
+    description.hidden = !details.description;
+    $('service-details-category').textContent = category;
+    $('service-details-title').textContent = name;
+    $('service-details-price').textContent = money(price);
+    $('service-details-duration').textContent = `${duration} min`;
+    dialog.classList.toggle('has-photo', Boolean(details.photo));
+    dialog.showModal();
   }
 
   let techMenu = null;
@@ -435,8 +504,7 @@
   }
 
   function addService(category, name) {
-    const source = catalog.find(group => group.category === category);
-    const item = source?.items.find(item => item[0] === name);
+    const item = findCatalogService(category, name);
     if (!item) return;
     if (state.addonTargetLineId) {
       const found = findLine(state.addonTargetLineId);
@@ -510,6 +578,8 @@
     if (modalItem && !button?.dataset.modalQuantity) { changeAddServicesQuantity(modalItem.dataset.modalItem, 1); return; }
     if (!button) return;
     if (button.dataset.category !== undefined) { state.category = button.dataset.category; renderCatalog(); return; }
+    if (button.dataset.serviceDetails) { openServiceDetails(...button.dataset.serviceDetails.split('|')); return; }
+    if (button.id === 'close-service-details') { $('service-details-dialog').close(); return; }
     if (button.dataset.addService) { const [category, name] = button.dataset.addService.split('|'); addService(category, name); return; }
     if (button.dataset.addMain) { openAddServices(button.dataset.addMain); return; }
     if (button.dataset.modalCategory !== undefined) { state.addServicesCategoryIndex = Number(button.dataset.modalCategory); renderAddServices(); return; }
@@ -573,6 +643,9 @@
     if (field.dataset.customAddonPrice) { const [id, index] = field.dataset.customAddonPrice.split('|'); const addon = findLine(id)?.item.addons[Number(index)]; if (addon) addon.price = Math.max(0, Number(field.value) || 0); markPending(); render(); }
   });
   $('service-search').addEventListener('input', event => { state.search = event.target.value; renderCatalog(); });
+  $('service-details-dialog').addEventListener('click', event => {
+    if (event.target === event.currentTarget) event.currentTarget.close();
+  });
   $('add-services-search').addEventListener('input', event => { state.addServicesSearch = event.target.value; renderAddServices(); });
   $('change-service-search').addEventListener('input', event => { state.changeServiceSearch = event.target.value; renderChangeServices(); });
   $('discount-values').addEventListener('input', event => { if (event.target.id === 'discount-custom-value') { const value = Number(event.target.value); state.discountValue = event.target.value === '' || !Number.isFinite(value) || value < 0 ? null : value; $('save-discount').disabled = state.discountValue === null; } });
