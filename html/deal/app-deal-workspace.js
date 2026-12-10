@@ -5167,18 +5167,6 @@ dealWorkspace?.addEventListener("click", (event) => {
     renderDealWorkspace("#legal");
     return;
   }
-  const openButton = event.target.closest("[data-open]");
-  if (openButton) {
-    event.preventDefault();
-    openDeal(openButton.dataset.open, trafficSource);
-    return;
-  }
-  const saveButton = event.target.closest("[data-save]");
-  if (saveButton) {
-    event.preventDefault();
-    toggleSaved(saveButton.dataset.save);
-    return;
-  }
   const routeButton = event.target.closest("[data-dw-route]");
   if (routeButton) {
     const route = routeButton.dataset.dwRoute;
@@ -5762,6 +5750,7 @@ document.querySelectorAll(".service-chip").forEach((button) => {
 document.addEventListener("click", (event) => {
   const saveButton = event.target.closest("[data-save]");
   if (saveButton) {
+    event.preventDefault();
     event.stopPropagation();
     toggleSaved(saveButton.dataset.save);
     return;
@@ -5769,6 +5758,7 @@ document.addEventListener("click", (event) => {
 
   const openButton = event.target.closest("[data-open]");
   if (openButton) {
+    event.preventDefault();
     openDeal(openButton.dataset.open, trafficSource);
     return;
   }
