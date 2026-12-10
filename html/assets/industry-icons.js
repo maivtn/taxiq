@@ -246,7 +246,11 @@
     key = catalogs[catalog]?.[key] || aliases[key] || key;
     return Object.hasOwn(files,key) ? key : 'other';
   }
-  function path(key, catalog) { return new URL(files[resolve(key,catalog)],base).href; }
+  const dealArtwork = window.NEXORA_DEAL_INDUSTRY_ART;
+  function path(key, catalog) {
+    const resolved = resolve(key, catalog);
+    return dealArtwork?.(String(key || 'other'), resolved) || new URL(files[resolved], base).href;
+  }
   const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   function image(key, options = {}) {
     const size = Math.max(16,Math.min(96,Number(options.size) || 24));
