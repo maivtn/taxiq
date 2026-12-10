@@ -4425,8 +4425,8 @@ function workspaceDealText(deal, field) {
 }
 
 const workspaceOfferIcons = {
-  deal: "./assets/deal-tag-3d.webp",
-  coupon: "./assets/coupon-ticket-3d.webp",
+  deal: "./assets/deal-tag-3d.png",
+  coupon: "./assets/coupon-ticket-3d.png",
 };
 
 function workspaceDealIcon(name, size = 16) {
