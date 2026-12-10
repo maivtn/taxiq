@@ -2753,6 +2753,9 @@ function updateSavedUI() {
   const openingCount = Object.keys(openingHolds || {}).length;
   navSavedCount.textContent = savedDeals.size + openingCount;
   updateWishlistMenuCounts();
+  document.querySelectorAll('.dw-ticket-actions [data-save]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(savedDeals.has(button.dataset.save)));
+  });
   const heroSave = document.querySelector('.featured-spotlight [data-save="nx-gel-combo"]');
   if (heroSave) {
     const isSaved = savedDeals.has("nx-gel-combo");
@@ -4421,17 +4424,29 @@ function workspaceDealText(deal, field) {
   return english[deal.id]?.[field] || deal[field];
 }
 
-function workspaceDealCard(deal, index = 0) {
+function workspaceDealIcon(name, size = 16) {
+  return `<img class="deal-ticket-icon" src="../assets/icon-oneqr/issue-2040-oneqr-${name}-3d.png" alt="" width="${size}" height="${size}" draggable="false" />`;
+}
+
+function workspaceDealCard(deal) {
   const offerClass = getOfferClassification(deal);
+  const offerIcon = offerClass.isCoupon ? "ticket" : "tag";
   const progress = offerClass.isCoupon ? Math.max(12, Math.min(88, (offerClass.inventory / 18) * 100)) : 100;
   return `<article class="dw-ticket ${offerClass.type}-offer" data-dw-deal-card data-deal-id="${escapeHTML(deal.id)}" data-search="${escapeHTML(`${deal.title} ${workspaceDealText(deal, "title")} ${deal.salon} ${deal.category}`.toLocaleLowerCase("vi"))}">
-    <div class="dw-ticket-art"><div><span>${index % 2 ? "✨" : "🏷️"}</span><strong>$${escapeHTML(deal.price)}</strong><small>${escapeHTML(deal.discount || workspaceCopy("GIÁ ĐẶC BIỆT", "SPECIAL PRICE"))}</small></div></div>
+    <div class="dw-ticket-art"><div>${workspaceDealIcon(offerIcon, 28)}<strong>$${escapeHTML(deal.price)}</strong><small>${escapeHTML(deal.discount || workspaceCopy("GIÁ ĐẶC BIỆT", "SPECIAL PRICE"))}</small></div></div>
     <div class="dw-ticket-body">
       <h3>${escapeHTML(workspaceDealText(deal, "title"))}</h3>
-      <a href="#" data-open="${escapeHTML(deal.id)}">${escapeHTML(deal.salon)}</a>
-      <div class="dw-ticket-meta"><span>📍 ${escapeHTML(deal.distance)} mi</span><span>⏳ ${escapeHTML(workspaceDealText(deal, "deadline"))}</span><span>✓ ${workspaceCopy("Đã xác minh", "Verified")}</span></div>
-      ${offerClass.isCoupon ? `<div class="dw-progress" title="${workspaceCopy(`Còn ${offerClass.inventory} lượt`, `${offerClass.inventory} left`)}"><i style="--progress:${progress}%"></i></div>` : `<div class="dw-unlimited">🏷️ ${workspaceCopy("Deal banner · Không giới hạn số lượng", "Deal banner · Unlimited availability")}</div>`}
-      <div class="dw-ticket-actions"><button class="dw-primary ${offerClass.isCoupon ? "red" : "green"}" type="button" data-open="${escapeHTML(deal.id)}">${offerClass.isCoupon ? workspaceCopy("Lấy coupon", "Get coupon") : workspaceCopy("Xem deal", "View deal")}</button><button class="dw-secondary" type="button" data-save="${escapeHTML(deal.id)}" aria-label="${workspaceCopy("Lưu deal", "Save deal")}">♡</button></div>
+      <a href="#" data-open="${escapeHTML(deal.id)}">${workspaceDealIcon(offerIcon)}${escapeHTML(deal.salon)}</a>
+      <div class="dw-ticket-meta">
+        <span>${workspaceDealIcon("map-pin", 14)}${escapeHTML(deal.distance)} mi</span>
+        <span>${workspaceDealIcon("clock", 14)}${escapeHTML(workspaceDealText(deal, "deadline"))}</span>
+        <span>${workspaceDealIcon("circle-check", 14)}${workspaceCopy("Đã xác minh", "Verified")}</span>
+      </div>
+      ${offerClass.isCoupon ? `<div class="dw-progress" title="${workspaceCopy(`Còn ${offerClass.inventory} lượt`, `${offerClass.inventory} left`)}"><i style="--progress:${progress}%"></i></div>` : `<div class="dw-unlimited">${workspaceDealIcon("tag", 14)}${workspaceCopy("Deal banner · Không giới hạn số lượng", "Deal banner · Unlimited availability")}</div>`}
+      <div class="dw-ticket-actions">
+        <button class="dw-primary ${offerClass.isCoupon ? "red" : "green"}" type="button" data-open="${escapeHTML(deal.id)}">${workspaceDealIcon(offerIcon)}${offerClass.isCoupon ? workspaceCopy("Lấy coupon", "Get coupon") : workspaceCopy("Xem deal", "View deal")}</button>
+        <button class="dw-secondary" type="button" data-save="${escapeHTML(deal.id)}" aria-pressed="${savedDeals.has(deal.id)}" aria-label="${workspaceCopy("Lưu deal", "Save deal")}">${workspaceDealIcon("heart")}</button>
+      </div>
     </div>
   </article>`;
 }
@@ -4514,17 +4529,25 @@ function filterCouponDirectory(selectedGroup, rawQuery = "") {
   const query = rawQuery.trim().toLocaleLowerCase("vi");
   const activeChip = dealWorkspace.querySelector('[data-dw-group="directory-industry"].active');
   const groupId = selectedGroup || activeChip?.dataset.dwValue || "beauty";
+  const tones = ["peach", "sky", "mint", "lavender", "rose", "amber", "teal"];
+  let toneIndex = 0;
   let visibleCards = 0;
 
   dealWorkspace.querySelectorAll("[data-dw-category-group]").forEach((group) => {
+    const groupSelected = Boolean(query) || group.dataset.dwGroupId === groupId;
     let groupVisibleCards = 0;
     group.querySelectorAll(".dw-category-card").forEach((card) => {
       const matches = !query || card.dataset.search.includes(query);
       card.hidden = !matches;
-      if (matches) groupVisibleCards += 1;
+      if (!matches || !groupSelected) return;
+      groupVisibleCards += 1;
+      if (!card.classList.contains("dw-category-featured")) {
+        card.dataset.categoryTone = tones[toneIndex % tones.length];
+        toneIndex += 1;
+      }
     });
-    group.hidden = query ? groupVisibleCards === 0 : group.dataset.dwGroupId !== groupId;
-    if (!group.hidden) visibleCards += groupVisibleCards;
+    group.hidden = !groupSelected || (Boolean(query) && groupVisibleCards === 0);
+    visibleCards += groupVisibleCards;
   });
 
   const empty = dealWorkspace.querySelector("[data-dw-category-empty]");
@@ -5116,6 +5139,7 @@ function renderDealWorkspace(route) {
   dealWorkspace.innerHTML = render();
   if (["#requests", "#last-minute"].includes(route)) initializeDealMatchSelects();
   if (route === "#nearby") applyNearbyFilters();
+  if (route === "#coupons") filterCouponDirectory();
   if (route === "#nail-salons") initializeNailDirectory();
   setActiveNavigation(route);
   window.scrollTo({ top: 0, behavior: getDealScrollBehavior() });

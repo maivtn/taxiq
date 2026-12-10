@@ -47,25 +47,14 @@ body{min-width:0}
 .discover-entry .deal-entry-arrow{display:block;width:16px;height:16px}
 .deal-industry-icon{display:inline-block;width:24px;height:24px;object-fit:contain;flex-shrink:0;vertical-align:middle}
 .dw-category-icon .deal-industry-icon{width:32px;height:32px}
-/* Pastel surfaces keep each industry recognizable without changing the PO card layout. */
-[data-dw-group-id="beauty"],[data-dw-group-id="family"]{--category-surface:#fff0f5;--category-border:#f3cadb}
-[data-dw-group-id="food"]{--category-surface:#fff0e5;--category-border:#f4d1b7}
-[data-dw-group-id="shop"],[data-dw-group-id="community"]{--category-surface:#f2ebff;--category-border:#dac8f4}
-[data-dw-group-id="health"]{--category-surface:#e9f8ef;--category-border:#bce8cd}
-[data-dw-group-id="auto"],[data-dw-group-id="finance"],[data-dw-group-id="biz"]{--category-surface:#eaf5ff;--category-border:#bdddf2}
-[data-dw-group-id="home"],[data-dw-group-id="edu"]{--category-surface:#fff6df;--category-border:#efdba9}
-[data-dw-group-id="travel"]{--category-surface:#e6f8f7;--category-border:#b9e5df}
-[data-dw-group-id="event"]{--category-surface:#ffeef7;--category-border:#efc5df}
-.dw-category-card[data-dw-industry-id="spa"],.dw-category-card[data-dw-industry-id="yoga"]{--category-surface:#e9f8ef;--category-border:#bce8cd}
-.dw-category-card[data-dw-industry-id="lash"]{--category-surface:#f2ebff;--category-border:#dac8f4}
-.dw-category-card[data-dw-industry-id="barber"]{--category-surface:#eaf5ff;--category-border:#bdddf2}
-.dw-category-card[data-dw-industry-id="skin"]{--category-surface:#fff0e5;--category-border:#f4d1b7}
-.dw-category-card[data-dw-industry-id="pmu"]{--category-surface:#ffeef7;--category-border:#efc5df}
-.dw-category-card[data-dw-industry-id="medspa"]{--category-surface:#e6f8f7;--category-border:#b9e5df}
-.dw-category-card[data-dw-industry-id="wax"]{--category-surface:#fff6df;--category-border:#efdba9}
-.dw-category-card[data-dw-industry-id="fitness"]{--category-surface:#f1edff;--category-border:#d9cdf3}
-.dw-category-card[data-dw-industry-id="diet"]{--category-surface:#f2f8df;--category-border:#d6e6ad}
-.dw-category-card[data-dw-industry-id="headspa"]{--category-surface:#edf1ff;--category-border:#ccd6f2}
+/* Cycle the pastel palette across the industry cards visible after filtering. */
+.dw-category-card[data-category-tone="peach"]{--category-surface:#fff0e5;--category-border:#f4d1b7}
+.dw-category-card[data-category-tone="sky"]{--category-surface:#eaf5ff;--category-border:#bdddf2}
+.dw-category-card[data-category-tone="mint"]{--category-surface:#e9f8ef;--category-border:#bce8cd}
+.dw-category-card[data-category-tone="lavender"]{--category-surface:#f2ebff;--category-border:#dac8f4}
+.dw-category-card[data-category-tone="rose"]{--category-surface:#fff0f5;--category-border:#f3cadb}
+.dw-category-card[data-category-tone="amber"]{--category-surface:#fff6df;--category-border:#efdba9}
+.dw-category-card[data-category-tone="teal"]{--category-surface:#e6f8f7;--category-border:#b9e5df}
 .dw-category-card:not(.dw-category-featured){background:var(--category-surface,#f2ebff)!important;border-color:var(--category-border,#dac8f4);color:#252036}
 .dw-category-card:not(.dw-category-featured)>.dw-category-icon{background:#ffffffc9}
 .dw-category-card:not(.dw-category-featured)>small{color:#5e526f!important}
@@ -594,12 +583,15 @@ body:has(.dw-match-select .dropdown-active) .ai-guide-fab{visibility:hidden}
 .discover-mini-icon.is-combo .deal-discovery-art:first-child{top:3px;left:3px}
 .discover-mini-icon.is-combo .deal-discovery-art:last-child{right:3px;bottom:3px}
 
-/* White price artwork stays legible across both ticket color families. */
+/* OneQR 3D artwork for Nearby ticket cards. */
 .dw-ticket-art{color:#fff;background:linear-gradient(145deg,#08755f,#087b84)}
 .dw-ticket:nth-child(2n) .dw-ticket-art{background:linear-gradient(145deg,#5140c5,#2467b3)}
 .dw-ticket-art>div{min-width:0;width:100%;padding:12px 8px}
-.dw-ticket-art>div>span{display:grid;place-items:center;width:24px;height:24px;margin:0 auto 6px;color:inherit}
-.dw-ticket-art :is(.deal-inline-icon,.deal-action-icon){width:20px;height:20px;margin:0;color:inherit;vertical-align:middle;stroke-width:1.8}
+.deal-ticket-icon{display:inline-block;object-fit:contain;vertical-align:middle;margin-inline-end:4px;pointer-events:none}
+.dw-ticket-art .deal-ticket-icon{display:block;margin:0 auto 6px}
+.dw-ticket-actions [data-save] .deal-ticket-icon{margin:0}
+.dw-ticket-actions [data-save][aria-pressed="false"] .deal-ticket-icon{filter:grayscale(1);opacity:.65}
+.dw-ticket-actions [data-save][aria-pressed="true"]{background:#fff1f5;border-color:#e9c3d1}
 .dw-ticket-art strong{color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
 .dw-ticket-art small{display:block;margin-top:5px;color:#fff;font-size:11px;font-weight:650;line-height:1.35}
 

@@ -199,7 +199,7 @@
       && !element.matches('.dialog-close,.bc-close,[data-oneqr-utility],[data-oneqr-view],.drawer-header [data-dialog-close]');
     element.classList.toggle('deal-modal-action', modalAction);
     element.classList.toggle('deal-modal-action-flex', modalAction && ['flex','inline-flex'].includes(style.display));
-    if (element.querySelector('.deal-action-icon,.deal-industry-icon,.deal-utility-art')) return;
+    if (element.querySelector('.deal-action-icon,.deal-industry-icon,.deal-utility-art,.deal-ticket-icon')) return;
     const nodes = window.NEXORA_DEAL_LUCIDE?.icons[name];
     if (!nodes) return;
     const icon = window.NEXORA_DEAL_LUCIDE.createElement(nodes, {
