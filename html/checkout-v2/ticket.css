@@ -2,7 +2,9 @@
 
 /* Service catalog and details */
 .service-category-title{margin:0;padding:8px 12px;border-radius:6px;background:#f4f6f9;color:#4d5870;font-size:10px;line-height:15px;font-weight:900}
-.service-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px;margin-top:8px}
+.service-list{container-type:inline-size}
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+@container(max-width:387px){.service-grid{grid-template-columns:minmax(0,1fr)}}
 .service-tile{position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:66px;padding:10px 12px;border:1px solid #d9e2f0;border-radius:8px;background:#fff}
 .service-tile:hover,.service-tile:focus-within{border-color:#aeb4f5;background:#fafaff}
 .service-tile-add{display:flex;align-items:flex-start;gap:8px;width:100%;padding:0;border:0;background:none;color:#0b1220;text-align:left}
