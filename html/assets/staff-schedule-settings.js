@@ -2,6 +2,7 @@
   'use strict';
 
   var host = document.querySelector('[data-staff-schedule-settings]');
+  var panel = host?.closest('[data-settings-panel]');
   var requestsHost = document.querySelector('[data-staff-requests-settings]');
   var requestFilter = 'open';
   var store = window.NEXORA_STAFF_SCHEDULE_STORE;
@@ -409,6 +410,8 @@
   }
   function render(preselect) {
     if (preselect) selectedStaff = preselect;
+    if (panel?.hidden && !drawerOpen && !rulesOpen && !impactReview &&
+        !modalHost.querySelector('.schedule-drawer,.schedule-rules-dialog,[data-request-impact]:not([hidden])')) return;
     var catalog = salonData.loadCatalog();
     var people = catalog.technicians.filter(function (person) { return person.active !== false; });
     var days = week();
@@ -818,5 +821,6 @@
   window.addEventListener('storage',function(event){if(event.key===salonData.STORAGE_KEY||event.key==='nexora:holiday-closures:v2:'+store.SALON_ID)render(selectedStaff);});
   window.addEventListener('pagehide', unsubscribe, {once:true});
   window.NEXORA_STAFF_SCHEDULE_SETTINGS = {refresh:render,open:openEditor};
+  panel?.addEventListener('nexora:salon-settings-open', function () { render(); });
   render(new URLSearchParams(location.search).get('staff') || '');
 })();

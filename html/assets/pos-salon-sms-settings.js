@@ -1,8 +1,10 @@
-(function () {
-  'use strict';
+(function (mount) {
   var panel = document.querySelector('[data-settings-panel="sms"]');
   if (!panel) return;
-
+  if (panel.hidden) panel.addEventListener('nexora:salon-settings-open', function () { mount(panel); }, {once:true});
+  else mount(panel);
+})(function (panel) {
+  'use strict';
   var esc = function (value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -555,4 +557,4 @@
   } catch (_) { setSmsStatus('Could not load saved SMS settings. Stored data is preserved.'); }
   refreshCareDelivery();
   refreshLinkSettings();
-})();
+});

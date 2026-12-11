@@ -1,9 +1,9 @@
-(function () {
+window.NEXORA_SEED_STAFF_SCHEDULE_DEMO = function () {
   'use strict';
   var schedules = window.NEXORA_STAFF_SCHEDULE_STORE;
   var bookings = window.NEXORA_APPOINTMENTS_STORE;
-  var catalog = window.NEXORA_SALON_DATA?.loadCatalog();
-  if (!schedules || !bookings || !catalog) return;
+  var salonData = window.NEXORA_SALON_DATA;
+  if (!schedules || !bookings || !salonData) return;
   function dateKey(date) { return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2,'0') + '-' + String(date.getDate()).padStart(2,'0'); }
   var monday = new Date(schedules.salonToday(schedules.SALON_ID) + 'T12:00:00');
   monday.setHours(12,0,0,0);
@@ -25,6 +25,7 @@
     });
     if (changed) localStorage.setItem(schedules.STORAGE_KEY,JSON.stringify(saved));
     if (localStorage.getItem(marker)) return;
+    var catalog = salonData.loadCatalog();
     var people = catalog.technicians.filter(function (person) { return person.active !== false; }).slice(0,4);
     var state = schedules.loadState();
     var firstVisit = !localStorage.getItem(schedules.STORAGE_KEY);
@@ -77,4 +78,5 @@
     localStorage.setItem(schedules.STORAGE_KEY,JSON.stringify(state));
     localStorage.setItem(marker,'1');
   } catch (error) { console.warn('Demo samples were not loaded:',error.message); }
-})();
+};
+if (!document.currentScript?.hasAttribute('data-defer-seed')) window.NEXORA_SEED_STAFF_SCHEDULE_DEMO();

@@ -5,7 +5,7 @@
   const payment=document.querySelector('[data-settings-panel="payment-fees"]');
   const stationPanel=document.querySelector('[data-settings-panel="stations"]');
   if(!access||!payment||!stationPanel)return;
-  let paymentDraft=demo.load().payment,stationDraft=stations.load().settings;
+  let paymentDraft,stationDraft;
   let logFlag=false,logFrom='',logTo='';
   const actions={contact:'View full customer contact',notes:'View private customer notes',discount:'Apply a discount',price:'Change a service price',cancel:'Cancel an unpaid ticket',refund:'Refund a payment'};
   const owner=()=>demo.account().role==='owner';
@@ -24,7 +24,7 @@
         ['Access / payment settings','Owner PIN','Blocked','Blocked','Blocked','Blocked'],['Station settings / override','Personal PIN','Personal PIN','Ask approval','Blocked','Blocked'],['Confirm clean','On behalf','On behalf','Blocked','Own station','Assigned cleaner']
       ].map(row=>'<tr>'+row.map((value,i)=>`<${i?'td':'th'}>${value}</${i?'td':'th'}>`).join('')+'</tr>').join('')}</tbody></table></div></section>
       <div class="pos-actions"><button type="submit" class="pos-primary" ${!owner()?'disabled':''}>Save access rules with Owner PIN</button><span class="pos-muted">${owner()?'Changes are stored in this browser.':'Switch to the Owner account to edit access rules.'}</span></div><p class="pos-status" data-pos-access-status role="status"></p></form>
-      <section class="pos-card"><h3>Approval activity</h3>${auditHtml(data.audit)}</section>`;
+      <section class="pos-card" data-pos-access-audit><h3>Approval activity</h3>${auditHtml(data.audit)}</section>`;
     ui?.decorate(access,'access');
   }
   function auditHtml(rows){return rows.length?`<div class="pos-table"><table><thead><tr><th>Action / subject</th><th>Requested by</th><th>Approved by</th><th>Reason</th><th>Time</th></tr></thead><tbody>${rows.slice(0,20).map(r=>`<tr><td>${esc(r.action)}<small>${esc(r.subject)}</small></td><td>${esc(r.operator)}</td><td>${esc(r.approver)}</td><td>${esc(r.reason || '—')}</td><td>${demo.timeHtml(r.at)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="pos-muted">No approvals recorded yet.</p>';}
@@ -147,9 +147,26 @@
     else Object.assign(row,result.value);
     row.since=new Date().toISOString();demo.audit('Station updated',code,demo.account(),result.value.reason || '');stations.save(data);stationsHtml();
   });
-  window.addEventListener('nexora:pos-account-changed',()=>{paymentDraft=demo.load().payment;stationDraft=stations.load().settings;accessHtml();paymentHtml();stationsHtml();});
+  const workspaces=[
+    [access,accessHtml],
+    [payment,()=>{paymentDraft=demo.load().payment;paymentHtml();}],
+    [stationPanel,()=>{stationDraft=stations.load().settings;stationsHtml();}]
+  ];
+  workspaces.forEach(([panel,render])=>{
+    const open=()=>{
+      if(!panel.firstElementChild)render();
+      else if(panel===access)panel.querySelector('[data-pos-access-audit]').lastElementChild.outerHTML=auditHtml(demo.load().audit);
+    };
+    panel.addEventListener('nexora:salon-settings-open',open);
+    if(!panel.hidden)open();
+  });
+  window.addEventListener('nexora:pos-account-changed',()=>{
+    workspaces.forEach(([panel,render])=>{
+      if(panel.hidden)panel.replaceChildren();
+      else render();
+    });
+  });
   window.addEventListener('nexora:stations-changed',()=>{if(!stationPanel.hidden&&!stationPanel.querySelector('form :focus'))stationsHtml();});
   const information=document.querySelector('[data-settings-panel="information"]');
   if(information){information.classList.add('pos-settings');information.insertAdjacentHTML('beforeend','<section class="pos-card"><span class="pos-kicker">STATIONS</span><h3>Chairs & cleaning</h3><p>Configure station counts, cleaning responsibility and the sanitation checklist.</p><a class="pos-button" href="pos-salon-settings.html?section=stations">Set up stations</a></section>');}
-  accessHtml();paymentHtml();stationsHtml();
 })();

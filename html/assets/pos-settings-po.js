@@ -9,7 +9,7 @@
     heading.classList.add('settings-head');
     const actions=node('div','settings-head-actions');
     const other=kind==='payment'?'Access & PIN':'Payment Methods & Fees',section=kind==='payment'?'access-pin':'payment-fees';
-    actions.innerHTML=`<a class="po-settings-button" href="pos-salon-settings.html?section=${section}">${other}</a>`;
+    actions.innerHTML=`<a class="po-settings-button" href="pos-salon-settings.html?section=${section}" data-settings-link="${section}">${other}</a>`;
     const back=heading.querySelector('a');if(back)actions.append(back);heading.append(actions);
   }
   function decorateAccess(panel){

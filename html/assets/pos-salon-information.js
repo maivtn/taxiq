@@ -1,8 +1,11 @@
 /* Salon Information UI and edit states from nexoratouch.com, stored locally for the demo. */
-(function () {
-  'use strict';
+(function (mount) {
   const panel = document.querySelector('[data-settings-panel="information"]');
   if (!panel) return;
+  if (panel.hidden) panel.addEventListener('nexora:salon-settings-open', () => mount(panel), {once:true});
+  else mount(panel);
+})(function (panel) {
+  'use strict';
   const catalog = window.NEXORA_SALON_DATA.loadCatalog();
   const storageKey = 'nexora:salon-information:v1:' + catalog.salon.id;
   const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -357,4 +360,4 @@
   });
   modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
   window.NEXORA_TURN_SETTINGS.subscribe(() => renderCard('turns'));
-})();
+});

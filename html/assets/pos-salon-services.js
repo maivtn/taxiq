@@ -411,5 +411,6 @@
   }
   window.NEXORA_SALON_SERVICES={mount};
   const panel=document.querySelector('[data-settings-panel="services"]');
-  if(panel)mount(panel);
+  if(panel?.hidden)panel.addEventListener('nexora:salon-settings-open',()=>mount(panel),{once:true});
+  else if(panel)mount(panel);
 })();

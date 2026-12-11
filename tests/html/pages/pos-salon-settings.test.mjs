@@ -15,6 +15,8 @@ function boot(serviceCatalog = null, search = ''){
  w.eval(readFileSync(new URL('../assets/service-approval-settings.js', SOURCE_DIR),'utf8'));
  w.NEXORA_APPOINTMENT_SERVICE_CATALOG={load:()=>serviceCatalog ? Promise.resolve(serviceCatalog) : new Promise(()=>{})};
  }});
+ dom.window.NEXORA_SHELL.refreshSidebar=()=>{};
+ dom.window.eval(readFileSync(new URL('../assets/salon-settings-tabs.js', SOURCE_DIR),'utf8'));
  dom.window.eval(readFileSync(new URL('../assets/pos-salon-settings.js', SOURCE_DIR),'utf8'));
  dom.window.eval(readFileSync(new URL('../assets/vendor/tom-select/tom-select.complete.min.js', SOURCE_DIR),'utf8'));
  dom.window.eval(readFileSync(new URL('../assets/pos-salon-services.js', SOURCE_DIR),'utf8'));
@@ -22,6 +24,28 @@ function boot(serviceCatalog = null, search = ''){
  dom.window.eval(readFileSync(new URL('../assets/staff-schedule-settings.js', SOURCE_DIR),'utf8'));
  return {dom,w:dom.window,d:dom.window.document,errors};
 }
+test('Access & PIN defers hidden workspaces and switches to payment in the same document',t=>{
+ const {dom,w,d,errors}=boot(null,'?section=access-pin');
+ t.after(()=>dom.window.close());
+ for(const asset of ['pos-demo-settings.js','pos-stations.js','pos-settings-po.js','pos-settings-workspaces.js']){
+  w.eval(readFileSync(new URL('../assets/'+asset,SOURCE_DIR),'utf8'));
+ }
+ const access=d.querySelector('[data-settings-panel="access-pin"]');
+ const payment=d.querySelector('[data-settings-panel="payment-fees"]');
+ const link=access.querySelector('a[href$="section=payment-fees"]');
+ w.scrollTo=()=>{};
+ assert.equal(access.hidden,false);
+ for(const selector of ['[data-staff-grid]','[data-staff-schedule-settings]','[data-settings-panel="services"]','[data-settings-panel="stations"]','[data-settings-panel="payment-fees"]']){
+  assert.equal(d.querySelector(selector).children.length,0,selector);
+ }
+ assert.equal(link.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true,metaKey:true})),true);
+ assert.equal(link.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true})),false);
+ assert.equal(access.hidden,true);
+ assert.equal(payment.hidden,false);
+ assert.ok(payment.querySelector('[data-pos-payment]'));
+ assert.equal(new URL(w.location.href).searchParams.get('section'),'payment-fees');
+ assert.deepEqual(errors,[]);
+});
 test('Staff Schedule is a real section with team coverage and compliant selectors',()=>{
  const {dom,w,d,errors}=boot(null,'?section=staff-schedule');
  assert.equal(d.querySelector('[data-settings-tab="staff-schedule"]')?.classList.contains('active'),true);
@@ -239,9 +263,8 @@ test('technician level saves and reloads in the staff profile',()=>{
 
 const serviceFixture = {categories:[{id:'nails',name:'Nails',services:[{id:'polish-change',name:'Polish Change',type:'service',price:15,durationMin:20}]}]};
 async function servicesPage() {
- const page=boot(serviceFixture);
+ const page=boot(serviceFixture,'?section=services');
  await new Promise(resolve=>page.w.setTimeout(resolve,0));
- page.d.querySelector('[data-settings-tab="services"]').click();
  return page;
 }
 function editService(page) {page.d.querySelector('[data-salon-service-edit="polish-change"]').click();}
@@ -342,7 +365,7 @@ test('invalid edits and storage errors keep the editor open without saving appro
 test('saving the real menu works when source services have no duration',async()=>{
  const {createRequire}=await import('node:module');const require=createRequire(import.meta.url);
  const catalog=require('../../../html/assets/appointment-service-catalog.js').normalize(require('../../../html/menu/menu.json'));
- const page=boot(catalog);await new Promise(resolve=>page.w.setTimeout(resolve,0));
+ const page=boot(catalog,'?section=services');await new Promise(resolve=>page.w.setTimeout(resolve,0));
  page.d.querySelector('[data-services-save]').click();assert.equal(page.d.querySelector('[data-approval-status]').textContent,'Saved.');page.dom.window.close();
 });
 
@@ -404,7 +427,7 @@ test('steps default to one, add and remove without losing edits, and save separa
 });
 test('legacy rich text and images migrate into Step 1 once, with no loss or resurrection after clearing',async()=>{
  const legacy='<p><b>Old instructions</b></p><img src="'+detailImage+'" width="160">';
- const page=boot({categories:[{id:'nails',name:'Nails',services:[{...serviceFixture.categories[0].services[0],detailsHtml:legacy}]}]});await settle(page);editService(page);
+ const page=boot({categories:[{id:'nails',name:'Nails',services:[{...serviceFixture.categories[0].services[0],detailsHtml:legacy}]}]},'?section=services');await settle(page);editService(page);
  assert.equal(page.d.querySelector('[data-step-description]').value,'Old instructions');
  assert.equal(page.d.querySelector('[data-service-materials]').innerHTML,'');saveService(page);
  assert.equal(storedService(page).detailsHtml,undefined);assert.match(storedService(page).steps[0].legacyDescriptionHtml,/img/);

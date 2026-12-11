@@ -216,3 +216,16 @@
 @media(max-width:1100px){.po-settings .access-role-card{flex-basis:calc(50% - 10px)}.po-settings .settings-rule-grid>div{flex-basis:100%}}
 @media(max-width:760px){.po-settings .settings-head{flex-direction:column;gap:10px}.po-settings .owner-mode-card{flex-direction:column;gap:12px}.po-settings .po-owner-actions{align-items:center;flex-direction:row;flex-wrap:wrap;gap:8px}.po-settings .access-rule-row{flex-wrap:wrap;gap:8px}.po-settings .access-rule-row>strong{flex:1 1 150px}.po-settings .access-rule-row>small{flex-basis:100%}.po-settings .st-toggle>div:first-child{flex-basis:100%}.po-settings .st-seg{max-width:100%;flex-wrap:wrap}}
 @media(max-width:600px){.po-settings{margin-top:16px}.po-settings .settings-head h2{font-size:21px}.po-settings .settings-card,.po-settings .permission-matrix,.po-settings .access-rule-panel,.po-settings .access-audit{padding:14px;margin-bottom:11px}.po-settings .access-build-note,.po-settings .owner-mode-card{padding:14px}.po-settings .access-role-grid{gap:7px;margin-bottom:11px}.po-settings .access-role-card{padding:12px;flex-basis:calc(50% - 7px)}.po-settings .access-role-card strong{font-size:14px}.po-settings .access-role-card p{font-size:9px}.po-settings .payment-method-row{padding:10px;gap:7px}.po-settings .payment-method-row>.settings-switch{flex-basis:100%}.po-settings .payment-rule-label{flex:1 1 150px}.po-settings .payment-method-row>.pos-method-value{flex-basis:90px}.po-settings .settings-tip-option{flex-basis:100%;padding:10px}.po-settings .settings-preview{gap:7px}.po-settings .settings-preview>article{padding:10px;flex-basis:calc(33.333% - 7px)}.po-settings .settings-preview>article>b{font-size:20px}.po-settings .settings-preview>article>strong{font-size:11px}.po-settings .settings-preview>article>span{font-size:8px}.po-settings .settings-card-title{gap:9px;margin-bottom:12px}.po-settings .st-counts{gap:8px}.po-settings .st-counts>label{flex-basis:85px;font-size:9px}.po-settings .st-counts input{font-size:18px;padding:9px;min-height:41px}.po-settings .st-toggle{padding:10px 0;gap:8px}.po-settings .st-seg button{padding:6px 9px;font-size:10px;min-height:30px}.po-settings .st-preview span{font-size:9px;padding:4px 6px}.po-settings .po-station-management{padding:14px}.po-settings .po-enrollment{padding:13px}.po-settings .settings-field{max-width:none}}
+.swal2-container:has(.pos-swal) {
+  --swal2-backdrop-transition: background-color 100ms;
+  --swal2-show-animation: swal2-show 120ms;
+  --swal2-hide-animation: swal2-hide 100ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swal2-container:has(.pos-swal) {
+    --swal2-backdrop-transition: none;
+    --swal2-show-animation: none;
+    --swal2-hide-animation: none;
+  }
+}

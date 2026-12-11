@@ -475,7 +475,7 @@
   <link rel="stylesheet" href="../assets/pos-salon-settings.css?v=20260911-step-reorder">
   <link rel="stylesheet" href="../assets/staff-schedule-workspace.css">
   <link rel="stylesheet" href="../assets/pos-demo-settings.css">
-  <link rel="stylesheet" href="../assets/pos-settings-po.css?v=po-v34-2">
+  <link rel="stylesheet" href="../assets/pos-settings-po.css?v=po-v34-3">
   <link rel="stylesheet" href="../assets/pos-salon-sms-settings.css?v=20260924-care-two-templates">
   <link rel="stylesheet" href="../assets/salon-settings-tabs.css">
   <link rel="stylesheet" href="../assets/pos-salon-information.css?v=20261028-web-source">
@@ -498,7 +498,7 @@
 
         <nav class="salon-tabs" data-salon-settings-tabs aria-label="Salon settings sections"></nav>
         <script src="../assets/salon-settings-tabs.js"></script>
-        <section data-settings-panel="staff">
+        <section data-settings-panel="staff" hidden>
         <div class="tech-intro">
           <div class="tech-intro-text">Set a staff member’s POS role, pay structure, and tip preference, and confirm their tax filing type.</div>
           <input id="salon-staff-search" type="search" aria-label="Search staff by name" placeholder="Search staff by name...">
@@ -743,13 +743,13 @@
   <script src="../assets/appointment-tickets.js"></script>
   <script src="../assets/appointments-store.js"></script>
   <script src="../assets/staff-schedule-store.js"></script>
-  <script src="../assets/staff-schedule-demo.js"></script>
+  <script src="../assets/staff-schedule-demo.js" data-defer-seed></script>
   <script src="../assets/appointment-service-catalog.js"></script>
   <script src="../assets/service-approval-settings.js"></script>
   <script>
     window.NEXORA_SHELL = { activePage: 'pos', activeTab: 'salon-settings' };
   </script>
-  <script src="https://unpkg.com/lucide@1.23.0/dist/umd/lucide.min.js"></script>
+  <script src="../assets/vendor/lucide.min.js"></script>
   <script src="../assets/nexora-icons.js"></script>
   <script src="../assets/nexora-shell-nav.js?v=20261029-sidebar-group-labels"></script>
   <script src="../assets/nexora-shell.js?v=20261030-header-nine-dots-v48"></script>
@@ -757,7 +757,6 @@
     var salonData = window.NEXORA_SALON_DATA;
     var appointmentServiceCatalogLoader = window.NEXORA_APPOINTMENT_SERVICE_CATALOG;
     var TECHNICIAN_SERVICE_CATALOG_URL = '../menu/menu.json';
-    var catalog = salonData.loadCatalog();
     var pendingTechServices = [];
     var technicianServicePickerReady = false;
     var TECH_TIN_COPY = {
@@ -1143,34 +1142,32 @@
       if (nameField) nameField.focus();
     }
 
-    function openTechModal(initialChoice, mode) {
+    function openTechModal(staffId) {
       var modal = document.querySelector('[data-tech-modal]');
       if (!modal) return;
 
       document.querySelector('[data-tech-setup-error]').textContent='';
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
+      renderTechChoices();
       var search = document.querySelector('[data-tech-search]');
       if (search) search.value = '';
       filterTechChoices('');
       var createButton = document.querySelector('[data-tech-create]');
-      var fallbackChoice = mode === 'create'
-        ? createButton
-        : document.querySelector('[data-tech-choice].is-active') || document.querySelector('[data-tech-choice]') || createButton;
-      fillTechModalFromChoice(initialChoice || fallbackChoice);
+      var choices = Array.from(document.querySelectorAll('[data-tech-choice]'));
+      var choice = staffId ? choices.find(function(option) { return option.dataset.techChoice === staffId; }) || choices[0] : createButton;
+      fillTechModalFromChoice(choice || createButton);
       setTechSelectOpen(false);
     }
 
     function openNewTechModal() {
-      var createButton = document.querySelector('[data-tech-create]');
-      openTechModal(createButton, 'create');
+      openTechModal();
     }
 
     function openTechDetailFromCard(button) {
       if (!button) return;
 
-      var choice = document.querySelector('[data-tech-choice="' + button.dataset.techDetailOpen + '"]');
-      openTechModal(choice, 'edit');
+      openTechModal(button.dataset.techDetailOpen);
     }
 
     function closeTechModal() {
@@ -1182,44 +1179,8 @@
       document.body.style.overflow = '';
     }
 
-    /* ── Roster (cards + combobox choices), sourced from the shared salon catalog ── */
-    function renderTechBadges(services) {
-      var list = Array.isArray(services) ? services : String(services || '').split(',');
-      return list.map(function(service) {
-        return service.trim();
-      }).filter(Boolean).map(function(service) {
-        return '<span class="badge badge-plan">' + escapeHtml(service) + '</span>';
-      }).join('');
-    }
-
-    function createTechCard(data) {
-      var card = document.createElement('article');
-      var initial = (data.name || 'T').charAt(0).toUpperCase();
-      card.className = 'tech-card';
-      card.dataset.techId = data.id || ('tech-' + Date.now());
-      card.innerHTML = '' +
-        '<div class="tech-top">' +
-          '<div class="tech-avatar">' + escapeHtml(initial) + '</div>' +
-          '<div class="tech-profile">' +
-            '<div class="tech-name">' + escapeHtml(data.name || 'New technician') + '</div>' +
-            '<div class="tech-phone">' + escapeHtml(data.phone || 'No phone yet') + '</div>' +
-          '</div>' +
-          '<button class="toggle-pill is-on" type="button" aria-label="Toggle ' + escapeHtml(data.name || 'staff') + ' SMS notify"></button>' +
-        '</div>' +
-        '<div class="tech-card-footer">' +
-          '<div class="tech-stats">' +
-            '<div class="tech-stat"><strong>' + escapeHtml(data.roleLabel || 'Technician') + '</strong><span>POS role</span></div>' +
-          '</div>' +
-          '<div class="tech-card-actions"><button class="booking-secondary-button" type="button" data-tech-detail-open="' + escapeHtml(card.dataset.techId) + '" aria-label="Edit" title="Edit"><i class="bi bi-pencil" aria-hidden="true"></i><span class="booking-mini-label">Edit</span></button></div>' +
-        '</div>' +
-        '<div class="tech-services">' + renderTechBadges(data.services) + '</div>';
-      return card;
-    }
-
-    var ROLE_LABELS = { tech: 'Technician', frontdesk: 'Front Desk', manager: 'Manager' };
-
-    function renderStaffRoster() {
-      catalog = salonData.loadCatalog();
+    function renderTechChoices() {
+      var catalog = salonData.loadCatalog();
       var technicians = catalog.technicians.filter(function(technician) { return technician.active; });
 
       var choices = document.querySelector('.tech-choice-grid');
@@ -1239,24 +1200,6 @@
             '<span><span class="tech-choice-name">' + escapeHtml(technician.name) + '</span><span class="tech-choice-meta">' + escapeHtml([technician.email, technician.phone].filter(Boolean).join(' · ')) + '</span></span>' +
           '</button>';
         }).join('');
-      }
-
-      var grid = document.querySelector('[data-staff-grid]');
-      if (grid) {
-        grid.innerHTML = '';
-        technicians.forEach(function(technician) {
-          var staffSchedule=window.NEXORA_STAFF_SCHEDULE_STORE.getStaffSchedule(window.NEXORA_STAFF_SCHEDULE_STORE.SALON_ID,technician.id,{});
-          var services=catalog.services.filter(function(service){return window.NEXORA_STAFF_SCHEDULE_STORE.isEligible(technician,service,staffSchedule);}).map(function(service){return service.name;});
-          var profile = technician.posProfile || {};
-          grid.appendChild(createTechCard({
-            id: technician.id,
-            name: technician.name,
-            phone: technician.phone,
-            schedule: technician.schedule,
-            services: services,
-            roleLabel: ROLE_LABELS[profile.posRole] || 'Technician'
-          }));
-        });
       }
     }
 
@@ -1344,8 +1287,6 @@
     renderLucideIcons();
     initPhoneMasks();
     syncTechTinField();
-    renderStaffRoster();
-    loadTechnicianServiceCatalog();
 
     document.querySelectorAll('[data-tech-day-off]').forEach(function(dayOff) {
       syncTechDayOffRow(dayOff);
@@ -1449,17 +1390,17 @@
       }
     });
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../assets/vendor/sweetalert2.all.min.js"></script>
   <script src="../assets/pos-demo-settings.js"></script>
   <script src="../assets/pos-stations.js"></script>
-  <script src="../assets/pos-settings-po.js?v=po-v34-2"></script>
-  <script src="../assets/pos-settings-workspaces.js?v=po-v34-2"></script>
+  <script src="../assets/pos-settings-po.js?v=po-v34-3"></script>
+  <script src="../assets/pos-settings-workspaces.js?v=po-v34-3"></script>
   <script src="../assets/pos-salon-settings.js"></script>
   <script src="../assets/pos-turn-settings.js"></script>
-  <script src="../assets/pos-salon-information.js?v=20261028-web-source"></script>
+  <script src="../assets/pos-salon-information.js?v=20261211-lazy"></script>
   <script src="../assets/staff-schedule-settings.js"></script>
   <script src="../assets/vendor/tom-select/tom-select.complete.min.js"></script>
-  <script src="../assets/pos-salon-services.js?v=20260911-step-reorder"></script>
-  <script src="../assets/pos-salon-sms-settings.js?v=20260924-merged-waitlist"></script>
+  <script src="../assets/pos-salon-services.js?v=20261211-lazy"></script>
+  <script src="../assets/pos-salon-sms-settings.js?v=20261211-lazy"></script>
 </body>
 </html>
